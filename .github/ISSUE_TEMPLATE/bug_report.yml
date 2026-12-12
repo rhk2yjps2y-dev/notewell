@@ -1,0 +1,68 @@
+name: 🐛 Bug report
+description: Something isn't working as expected.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        **⚠️ Never paste real patient information (PHI) here, including transcripts, notes, audio or screenshots of them.** Use made-up examples.
+  - type: checkboxes
+    id: phi
+    attributes:
+      label: Privacy check
+      options:
+        - label: This report contains no real patient data.
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a new visit
+        2. Upload a 10-minute .m4a file
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Notewell version
+      description: Shown at the bottom of the sidebar, or in `/api/health`.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How are you running it?
+      options: [Docker, From source, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: transcriber
+    attributes:
+      label: Transcriber
+      options: [whisper-local, openai-compatible, none]
+  - type: dropdown
+    id: llm
+    attributes:
+      label: LLM provider
+      options: [anthropic, ollama]
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 131 on macOS 15
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Server output or browser console. Remove any patient data first.
+      render: text

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notewell</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">🩺 Notewell</div>
+    <button id="new-visit" class="btn primary block">+ New visit</button>
+    <ul id="visit-list" class="visit-list" aria-label="Visit history"></ul>
+    <footer class="status" id="status-line">Connecting…</footer>
+  </aside>
+
+  <main>
+    <section id="empty" class="empty">
+      <h1>Start a visit</h1>
+      <p>Record a conversation, upload audio, or paste a transcript, and Notewell drafts the note.</p>
+      <button class="btn primary" id="empty-new">+ New visit</button>
+    </section>
+
+    <section id="editor" class="editor" hidden>
+      <div class="row header-row">
+        <input id="label" class="label-input" placeholder="Visit label (avoid full patient names)" maxlength="200">
+        <select id="template" aria-label="Note template"></select>
+        <button id="delete" class="btn ghost danger" title="Delete visit">Delete</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>1 · Capture</h2></div>
+        <label class="consent"><input type="checkbox" id="consent"> The patient has consented to this visit being recorded.</label>
+        <div class="row">
+          <button id="record" class="btn record" disabled>● Record</button>
+          <button id="pause" class="btn" hidden>Pause</button>
+          <span id="timer" class="timer" hidden>00:00</span>
+          <span class="spacer"></span>
+          <label class="btn ghost file-btn">Upload audio<input type="file" id="upload" accept="audio/*,video/webm" hidden></label>
+        </div>
+        <div id="transcribing" class="progress" hidden><span class="spinner"></span> Transcribing…</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>2 · Transcript</h2><span class="hint">Editable, and saved automatically</span></div>
+        <textarea id="transcript" rows="8" placeholder="Transcript appears here. You can also paste or type one."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>3 · Note</h2>
+          <span class="spacer"></span>
+          <button id="copy" class="btn ghost">Copy</button>
+        </div>
+        <div class="row">
+          <input id="instructions" class="grow" placeholder="Optional instructions, e.g. “more detail in the plan”">
+          <button id="generate" class="btn primary">Generate note</button>
+        </div>
+        <div id="generating" class="progress" hidden><span class="spinner"></span> Drafting note…</div>
+        <textarea id="note" rows="18" placeholder="Your draft note appears here. Review and edit it before using it."></textarea>
+        <p class="disclaimer">AI-generated draft. A licensed clinician must review it before it enters the medical record.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+changelog:
+  exclude:
+    labels: [skip-changelog]
+    authors: [dependabot]
+  categories:
+    - title: 🚀 Features
+      labels: [enhancement, feature]
+    - title: 📝 Templates
+      labels: [template]
+    - title: 🐛 Fixes
+      labels: [bug]
+    - title: 🔒 Security & privacy
+      labels: [security, privacy]
+    - title: 📚 Documentation
+      labels: [documentation]
+    - title: 🧰 Other changes
+      labels: ["*"]

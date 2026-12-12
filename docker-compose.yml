@@ -1,0 +1,23 @@
+services:
+  notewell:
+    build: .
+    # or use the published image: ghcr.io/OWNER/notewell:latest
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: .env
+    volumes:
+      - notewell-data:/data
+    restart: unless-stopped
+
+  # Fully local note generation: `docker compose --profile local-llm up -d`
+  # then set NOTEWELL_LLM_PROVIDER=ollama and NOTEWELL_OLLAMA_BASE_URL=http://ollama:11434 in .env
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [local-llm]
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  notewell-data:
+  ollama-models:

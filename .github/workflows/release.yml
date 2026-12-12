@@ -1,0 +1,23 @@
+name: Release
+
+# Push a tag like v0.2.0 to create a GitHub Release with auto-generated notes
+# (grouped by the PR-label categories in .github/release.yml) and the built wheel/sdist attached.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build && python -m build
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes --verify-tag

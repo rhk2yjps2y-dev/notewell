@@ -1,0 +1,27 @@
+name: 📝 New note template
+description: Propose a note template for a specialty or workflow.
+labels: [template]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Template name
+      placeholder: Physical therapy evaluation
+    validations:
+      required: true
+  - type: input
+    id: specialty
+    attributes:
+      label: Specialty or setting
+  - type: textarea
+    id: sections
+    attributes:
+      label: Sections and what goes in each
+      description: List the headings in order, with a line about the content each one should hold.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example output (fictional patient only)
+      render: text
