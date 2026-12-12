@@ -63,25 +63,18 @@ turn on **Developer mode**, click **Load unpacked** and choose the unzipped fold
 
 ## Publishing to the Chrome Web Store
 
+Everything for the listing is in [packaging/chrome-web-store](../packaging/chrome-web-store):
+the text to paste into each tab of the form ([LISTING.md](../packaging/chrome-web-store/LISTING.md)),
+the screenshots and the promo tile. The privacy policy is at
+https://quillbird.github.io/privacy.html.
+
 1. Register a developer account at the
    [Chrome Web Store developer dashboard](https://chrome.google.com/webstore/devconsole)
-   (one-time $5 fee) under the company's Google account.
-2. **New item** › upload the zip.
-3. Store listing: name, description, screenshots (1280×800; the side panel next to an EMR works
-   well), the 128×128 icon (`apps/chrome-extension/icons/icon-128.png`) and a small promo tile
-   (440×280).
-4. **Privacy practices:**
-   - Single purpose: "Drafts physical therapy notes with the user's own QuillBird app and inserts
-     them into the EMR."
-   - Justify each permission with the table above.
-   - Data usage: tick **Health information** and **Authentication information**; state that data
-     is sent only to the user's own QuillBird app, is not sold, and is not used for anything
-     unrelated to the extension's purpose.
-   - Privacy policy URL: required. Publish the practice-facing privacy policy on the website.
-5. **Distribution:** **Unlisted** (only people with the link) is a good start for selling to
-   clinics directly; **Private** limits it to a Google Workspace domain. Public listing can come
-   later.
-6. Submit for review (usually a few days). Copy the extension's ID for the Google Admin setup
+   (one-time $5 fee) with the company's Google account, and verify the contact email.
+2. **Add new item** › upload the zip.
+3. Fill in the **Store listing**, **Privacy practices** and **Distribution** tabs from LISTING.md.
+4. Give reviewers a way to run the QuillBird app (see the reviewer notes in LISTING.md).
+5. **Submit for review** (usually a few days). Copy the extension's ID for the Google Admin setup
    above.
 
 Releases: the version in `apps/chrome-extension/manifest.json` must match QuillBird's version

@@ -6,7 +6,7 @@ QuillBird is designed so you control where patient data goes. Here is exactly wh
 
 | Data | Where | How long |
 |---|---|---|
-| Audio recordings | Sent to the transcriber, then discarded. QuillBird **never writes audio to its database**; local Whisper uses a temp file that is deleted immediately. | Seconds |
+| Audio recordings | Sent to the transcriber, then discarded. QuillBird **never writes audio to disk**; local Whisper transcribes it in memory. | Seconds |
 | Transcripts and notes | `QUILLBIRD_DATA_DIR/quillbird.db` (SQLite), encrypted with AES-256-GCM | Until you delete the visit, or `QUILLBIRD_RETENTION_DAYS` passes |
 | Whisper models | `QUILLBIRD_DATA_DIR/models` | Until removed |
 

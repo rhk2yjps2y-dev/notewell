@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Example EMR</title>
+<style>
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d232b; background: #eef1f4; }
+  .bar { background: #2b3440; color: #fff; padding: 12px 20px; display: flex; gap: 22px; align-items: center; font-size: 13px; }
+  .bar b { font-size: 15px; margin-right: 12px; }
+  .bar span { opacity: .75; }
+  .pt { background: #fff; border-bottom: 1px solid #d7dde3; padding: 14px 20px; display: flex; gap: 28px; align-items: baseline; }
+  .pt h1 { font-size: 18px; margin: 0; }
+  .pt span { color: #5b6672; font-size: 13px; }
+  main { padding: 18px 20px; }
+  .card { background: #fff; border: 1px solid #d7dde3; border-radius: 6px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 12px; font-size: 15px; display: flex; justify-content: space-between; }
+  .card h2 span { font-weight: 400; color: #5b6672; font-size: 13px; }
+  label { display: block; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #44505c; margin: 12px 0 4px; }
+  textarea { width: 100%; box-sizing: border-box; border: 1px solid #c5ced7; border-radius: 4px; padding: 8px 10px; font: 13px/1.45 inherit; font-family: inherit; resize: none; color: #1d232b; }
+  textarea:focus { outline: 2px solid #4a90d9; outline-offset: 0; border-color: #4a90d9; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .actions button { font: inherit; padding: 7px 14px; border-radius: 4px; border: 1px solid #c5ced7; background: #fff; }
+  .actions button.p { background: #2b6cb0; color: #fff; border-color: #2b6cb0; }
+</style></head>
+<body>
+  <div class="bar"><b>Example EMR</b><span>Schedule</span><span>Patients</span><span>Documentation</span><span>Billing</span></div>
+  <div class="pt"><h1>Diaz, Jordan</h1><span>DOB 04/12/1985</span><span>Dx: R knee pain, s/p arthroscopy</span><span>Visit 6 of 12</span></div>
+  <main>
+    <div class="card">
+      <h2>Daily note <span>Today, 10:30 AM · Physical therapy</span></h2>
+      <label for="s">Subjective</label><textarea id="s" rows="3"></textarea>
+      <label for="o">Objective</label><textarea id="o" rows="7"></textarea>
+      <label for="a">Assessment</label><textarea id="a" rows="3"></textarea>
+      <label for="p">Plan</label><textarea id="p" rows="3"></textarea>
+      <div class="actions"><button>Save draft</button><button class="p">Sign note</button></div>
+    </div>
+  </main>
+</body></html>
