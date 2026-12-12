@@ -1,0 +1,43 @@
+name: Website
+
+# Deploys site/ to GitHub Pages. One-time setup: Settings → Pages → Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "docs/*.png", "src/notewell/static/fonts/**", "src/notewell/static/favicon.svg", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p _site/assets
+          cp site/index.html _site/
+          cp docs/screenshot.png docs/screenshot-dark.png _site/assets/
+          cp src/notewell/static/fonts/figtree-latin.woff2 src/notewell/static/favicon.svg _site/assets/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

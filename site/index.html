@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notewell: open-source AI medical scribe</title>
+<meta name="description" content="Notewell is a free, open-source, self-hostable AI medical scribe. Record a visit, transcribe it locally with Whisper, and get a draft SOAP, H&P, progress or therapy note to review and paste into your EHR.">
+<meta property="og:title" content="Notewell: open-source AI medical scribe">
+<meta property="og:description" content="Record a visit, transcribe it on your own machine, and get a draft clinical note. Free, self-hosted, Apache 2.0.">
+<meta property="og:image" content="assets/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Figtree";src:url("assets/figtree-latin.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1317);--ink:light-dark(#0f1d24,#e7eef1);--muted:light-dark(#53636b,#93a6af);
+  --line:light-dark(#e1e8eb,#203039);--sunk:light-dark(#f2f6f7,#111d23);
+  --brand:#0b4f6c;--deep:light-dark(#0b4f6c,#08202a);--accent:#ff5a4e;--mint:#6fe0a8;
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .12s,filter .12s;border:1px solid transparent}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.coral{background:var(--accent);color:#fff}
+.btn.line{border-color:rgb(255 255 255 / .35);color:#fff}
+.btn.dark{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.85}.nav nav a:hover{opacity:1}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding-top:clamp(40px,6vw,80px);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;text-align:center;justify-items:center}
+.hero h1{font-size:clamp(38px,6.2vw,72px);max-width:15ch}
+.hero .lede{color:#cfe5ee;margin-inline:auto}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px;font-weight:600;color:#cfe5ee}
+.pills span{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;background:rgb(255 255 255 / .08)}
+.pills i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.shot{position:relative;width:100%;max-width:1160px;margin-top:8px}
+.shot img{border-radius:16px 16px 0 0;box-shadow:0 -10px 60px rgb(0 0 0 / .35);border:1px solid rgb(255 255 255 / .12);border-bottom:0}
+.wave-bg{position:absolute;inset:auto 0 0 0;height:60%;opacity:.16;pointer-events:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px;position:relative}
+.step{position:relative;padding-top:64px}
+.step .n{position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--brand);color:#fff;z-index:1}
+.step:nth-child(1) .n{background:var(--accent)}
+.steps::before{content:"";position:absolute;top:23px;left:24px;right:24px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.step p{color:var(--muted);margin-top:8px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{display:none}}
+
+/* features */
+.feats{background:var(--sunk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:44px}
+.feat{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+.feat svg{width:34px;height:34px;color:var(--brand);margin-bottom:14px}
+.feat p{color:var(--muted);margin-top:6px;font-size:16px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat svg{color:#5fb6d9}}
+:root[data-theme=dark] .feat svg{color:#5fb6d9}
+
+/* privacy */
+.privacy{background:var(--deep);color:#fff}
+.privacy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.privacy .lede{color:#cfe5ee}
+.flow{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,.7fr));gap:10px;align-items:center;padding:14px 18px;border-radius:14px;background:rgb(255 255 255 / .06);font-size:15px}
+.row.head{background:none;padding-block:0;font-size:13px;color:#a9cddd;font-weight:700}
+.row b{font-weight:700}
+.yes,.no{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.no::before,.yes::before{content:"";width:9px;height:9px;border-radius:50%}
+.no::before{background:var(--mint)}.yes::before{background:#ffc36b}
+.note-s{font-size:14px;color:#a9cddd;margin-top:6px}
+@media(max-width:860px){.privacy .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* templates */
+.tpl{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tpl span{padding:10px 16px;border-radius:12px;border:1px solid var(--line);font-weight:600}
+.tpl span.more{border-style:dashed;color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.split img{border-radius:16px;border:1px solid var(--line);box-shadow:0 20px 50px rgb(0 0 0 / .12)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* quickstart */
+.qs{background:var(--sunk)}
+.tabs{display:flex;gap:6px;margin-top:32px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.code{position:relative;margin-top:14px;background:#0b1a21;color:#d8e8ee;border-radius:16px;padding:22px 24px;overflow-x:auto}
+.code pre{margin:0;font:14.5px/1.75 var(--mono);white-space:pre}
+.code .c{color:#7d97a3}
+.copy{position:absolute;top:12px;right:12px;font:600 13px var(--font);min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #2a4350;background:#12262f;color:#d8e8ee;cursor:pointer}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--muted);flex:none}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px;max-width:75ch}
+.faq{max-width:860px}
+
+/* final cta + footer */
+.final{background:var(--accent);color:#fff;text-align:center}
+.final h2{max-width:20ch;margin:0 auto 24px}
+.final .btn.dark{background:#0f1d24;color:#fff}
+.final .btn.line{border-color:rgb(255 255 255 / .6)}
+footer{background:var(--deep);color:#a9cddd;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding-block:32px}
+footer a{color:#fff;text-decoration:none}
+footer .sp{margin-left:auto}
+.warn{font-size:13px;color:#a9cddd;max-width:80ch;padding-bottom:28px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff" opacity=".14"/><path d="M7 17h4l2.5-6 4 11 2.5-5H25" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Notewell
+    </a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn coral" href="https://github.com/rhk2yjps2y-dev/notewell">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="wave-bg" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 C100 60 200 240 300 150 S500 40 600 150 800 260 900 150 1100 70 1200 150" fill="none" stroke="#fff" stroke-width="3"/>
+      <path d="M0 180 C120 100 220 260 340 180 S560 80 680 180 880 280 1000 180 1140 120 1200 180" fill="none" stroke="#ff5a4e" stroke-width="3"/>
+    </svg>
+    <div class="wrap">
+      <div class="pills">
+        <span><i></i>Free and open source</span>
+        <span><i></i>Runs on your own machine</span>
+        <span><i></i>No accounts, no tracking</span>
+      </div>
+      <h1>The AI medical scribe you can run yourself.</h1>
+      <p class="lede">Record a visit, transcribe it on your own hardware, and get a draft SOAP, H&amp;P, progress or therapy note to review and paste into your EHR.</p>
+      <div class="cta">
+        <a class="btn coral" href="#install">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Install in 2 minutes
+        </a>
+        <a class="btn line" href="https://github.com/rhk2yjps2y-dev/notewell">View the source</a>
+      </div>
+      <div class="shot">
+        <img src="assets/screenshot.png" width="2880" height="1880" alt="Notewell showing a visit transcript beside a drafted SOAP note with copy buttons for each section">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>From conversation to chart in three steps</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Record or upload</h3><p>Flip the consent switch and press record, or drop in an audio file. A live waveform shows the mic is picking up.</p></div>
+        <div class="step"><span class="n">2</span><h3>Transcribe</h3><p>Whisper turns the audio into text on your own computer. The audio is thrown away as soon as it's transcribed.</p></div>
+        <div class="step"><span class="n">3</span><h3>Draft, review, copy</h3><p>Pick a template and Notewell drafts the note. Edit it, regenerate with your own instructions, and copy all or one section.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band feats" id="features">
+    <div class="wrap">
+      <h2>Everything a scribe needs, nothing it doesn't</h2>
+      <div class="grid" id="feat-grid"></div>
+    </div>
+  </section>
+
+  <section class="band privacy" id="privacy">
+    <div class="wrap">
+      <div>
+        <h2>You decide where patient data goes</h2>
+        <p class="lede" style="margin-top:18px">Run fully offline with local Whisper and Ollama, or add Claude for stronger notes. Transcripts live in one SQLite file on your machine, and old visits are deleted automatically after 30 days.</p>
+        <p style="margin-top:24px"><a class="btn line" href="https://github.com/rhk2yjps2y-dev/notewell/blob/main/docs/PRIVACY.md">Read the privacy details</a></p>
+      </div>
+      <div class="flow" role="table" aria-label="What leaves your machine in each setup">
+        <div class="row head" role="row"><span role="columnheader">Setup</span><span role="columnheader">Audio leaves?</span><span role="columnheader">Text leaves?</span></div>
+        <div class="row" role="row"><span role="cell"><b>Whisper + Ollama</b></span><span role="cell" class="no">No</span><span role="cell" class="no">No</span></div>
+        <div class="row" role="row"><span role="cell"><b>Whisper + Claude</b></span><span role="cell" class="no">No</span><span role="cell" class="yes">To Anthropic</span></div>
+        <div class="row" role="row"><span role="cell"><b>Your own speech server</b></span><span role="cell" class="yes">To your server</span><span role="cell">Depends on notes setting</span></div>
+        <p class="note-s">Sending patient data to any cloud provider requires a BAA or an equivalent agreement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Notes in the format you already write</h2>
+        <p class="lede" style="margin-top:18px">Five templates ship today, and adding your own is a few lines of Python. New templates make a great first contribution.</p>
+        <div class="tpl">
+          <span>SOAP</span><span>History &amp; Physical</span><span>Progress</span><span>Therapy (DAP)</span><span>Patient summary</span>
+          <a class="more" href="https://github.com/rhk2yjps2y-dev/notewell/issues/new?template=new_template.yml" style="text-decoration:none"><span class="more">+ Propose one</span></a>
+        </div>
+      </div>
+      <img src="assets/screenshot-dark.png" width="2880" height="1880" alt="Notewell in dark mode" loading="lazy">
+    </div>
+  </section>
+
+  <section class="band qs" id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <p class="lede" style="margin-top:14px">Runs on macOS, Windows and Linux. Docker is the quickest way.</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-k="docker" id="tab-docker">Docker</button>
+        <button role="tab" aria-selected="false" data-k="local" id="tab-local">Fully offline</button>
+        <button role="tab" aria-selected="false" data-k="source" id="tab-source">From source</button>
+      </div>
+      <div class="code"><button class="copy" id="copy">Copy</button><pre id="snippet"></pre></div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap faq">
+      <h2>Questions</h2>
+      <div style="margin-top:24px" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="band final">
+    <div class="wrap">
+      <h2>Spend the visit with your patient, not your keyboard.</h2>
+      <div class="cta">
+        <a class="btn dark" href="#install">Get started</a>
+        <a class="btn line" href="https://github.com/rhk2yjps2y-dev/notewell/blob/main/CONTRIBUTING.md">Contribute</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Notewell</a>
+    <span>Apache 2.0 licensed</span>
+    <a href="https://github.com/rhk2yjps2y-dev/notewell">GitHub</a>
+    <a href="https://github.com/rhk2yjps2y-dev/notewell/issues">Issues</a>
+    <a href="https://github.com/rhk2yjps2y-dev/notewell/blob/main/SECURITY.md">Security</a>
+    <a class="sp" href="https://github.com/rhk2yjps2y-dev/notewell/blob/main/CHANGELOG.md">Changelog</a>
+  </div>
+  <div class="wrap warn">Notewell drafts documentation and is not a medical device. A licensed clinician must review every note before it enters a medical record. Notewell is an independent project and is not affiliated with any commercial scribe product.</div>
+</footer>
+
+<script>
+{
+  const icons = {
+    mic: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    lock: '<rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    clock: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4M12 12v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    key: '<circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 12l8-8m-3 3 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    phone: '<rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  };
+  const feats = [
+    ["mic", "One-click recording", "Consent switch, live waveform, pause and timer. You can also drag in a file or paste a transcript."],
+    ["lock", "Local by default", "faster-whisper transcribes on your own CPU or GPU. Pair it with Ollama and nothing leaves the building."],
+    ["spark", "Claude when you want it", "Switch one setting to draft notes with Claude for higher quality, or keep everything local."],
+    ["copy", "Section-by-section copy", "Copy just the Plan or just the Assessment straight into the matching EHR field."],
+    ["clock", "Automatic retention", "Visits are purged after 30 days by default. Audio is never stored."],
+    ["box", "One-command deploy", "Docker image for Intel and ARM, plus a Compose profile that adds a local Ollama."],
+    ["key", "Optional access token", "Lock the server with a shared token before anyone else on your network can reach it."],
+    ["phone", "Works everywhere", "Light and dark mode, keyboard shortcuts, and a layout that works on phones and tablets."],
+  ];
+  document.getElementById("feat-grid").innerHTML = feats.map(([i, t, d]) =>
+    `<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+  const snippets = {
+    docker: `git clone https://github.com/rhk2yjps2y-dev/notewell.git
+cd notewell
+cp .env.example .env        <span class="c"># choose your providers</span>
+docker compose up -d        <span class="c"># open http://localhost:8000</span>`,
+    local: `<span class="c"># Whisper for speech + Ollama for notes: nothing leaves your machine</span>
+docker compose --profile local-llm up -d
+docker compose exec ollama ollama pull llama3.1
+<span class="c"># in .env:</span>
+NOTEWELL_LLM_PROVIDER=ollama
+NOTEWELL_OLLAMA_BASE_URL=http://ollama:11434`,
+    source: `python -m venv .venv && source .venv/bin/activate
+pip install "notewell[local] @ git+https://github.com/rhk2yjps2y-dev/notewell"
+export ANTHROPIC_API_KEY=...  <span class="c"># or NOTEWELL_LLM_PROVIDER=ollama</span>
+notewell                      <span class="c"># open http://127.0.0.1:8000</span>`,
+  };
+  const pre = document.getElementById("snippet");
+  const show = (k) => {
+    pre.innerHTML = snippets[k];
+    for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", b.dataset.k === k);
+  };
+  document.querySelector(".tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.k); };
+  show("docker");
+  document.getElementById("copy").onclick = async (e) => {
+    const text = pre.textContent.split("\n").map((l) => l.replace(/\s+#.*$/, "")).filter((l) => l && !l.startsWith("#")).join("\n");
+    try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select and copy"; }
+    setTimeout(() => (e.target.textContent = "Copy"), 1600);
+  };
+
+  const faq = [
+    ["Is Notewell really free?", "Yes. It's Apache 2.0 licensed, so you can use it, change it and ship it. The only cost is any cloud AI you choose to turn on, such as Claude, which is billed by that provider."],
+    ["Is it HIPAA compliant?", "Software alone can't be HIPAA compliant; how you deploy it is what counts. Notewell is designed to make compliance easier: it can run fully offline, never stores audio, auto-deletes old visits and has no telemetry. If you enable a cloud provider, you need a BAA with them."],
+    ["What hardware do I need?", "Any recent laptop can run the default Whisper model on CPU. In our test, a 40-second clip transcribed in about 6 seconds on a CPU. Larger Whisper models and local LLMs run much faster with a GPU."],
+    ["How good are the notes?", "With Claude, notes are strong drafts; with small local models, quality varies by model. Either way, every note is a draft: a clinician must review and edit it before it enters the record."],
+    ["Does it integrate with my EHR?", "Today you copy the note, or one section at a time, into your EHR. FHIR export is on the roadmap, and contributions are welcome."],
+    ["Can I add my own note template?", "Yes. Templates are plain text instructions in one Python file. Open an issue with the “New note template” form, or send a pull request."],
+  ];
+  document.getElementById("faq-list").innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+</script>
+</body>
+</html>

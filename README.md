@@ -5,6 +5,8 @@
 **The open-source, self-hostable AI medical scribe.**
 Record a visit → transcribe it → get a draft clinical note you can review, edit and paste into your EHR.
 
+**[Website](https://rhk2yjps2y-dev.github.io/notewell/)** · **[Install](#-quick-start)** · **[Contribute](CONTRIBUTING.md)**
+
 [![CI](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/ci.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/codeql.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/codeql.yml)
 [![Docker](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/docker.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/pkgs/container/notewell)
