@@ -11,7 +11,7 @@ Thanks for helping build an open, trustworthy medical scribe! 🎉
 ## Getting started
 
 ```bash
-git clone https://github.com/OWNER/notewell.git && cd notewell
+git clone https://github.com/rhk2yjps2y-dev/notewell.git && cd notewell
 python -m venv .venv && source .venv/bin/activate
 make install        # editable install + dev tools + pre-commit hooks
 make dev            # http://127.0.0.1:8000 with auto-reload
@@ -26,7 +26,7 @@ To work without a microphone or API keys, set `NOTEWELL_TRANSCRIBER=none` and `N
 - 🌍 Accessibility and UI polish in [`src/notewell/static`](src/notewell/static) (no build step, no frameworks).
 - 🔌 New transcription or LLM backends: implement the small `Transcriber` / `NoteGenerator` protocol.
 
-Browse [`good first issue`](https://github.com/OWNER/notewell/labels/good%20first%20issue) for more.
+Browse [`good first issue`](https://github.com/rhk2yjps2y-dev/notewell/labels/good%20first%20issue) for more.
 
 ## Pull requests
 
@@ -40,4 +40,4 @@ Browse [`good first issue`](https://github.com/OWNER/notewell/labels/good%20firs
 
 1. Update `CHANGELOG.md` and the version in `pyproject.toml` and `src/notewell/__init__.py`.
 2. Tag the release: `git tag v0.2.0 && git push --tags`.
-3. GitHub Actions creates the release with generated notes and publishes `ghcr.io/OWNER/notewell:0.2.0`.
+3. GitHub Actions creates the release with generated notes and publishes `ghcr.io/rhk2yjps2y-dev/notewell:0.2.0`.

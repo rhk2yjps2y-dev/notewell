@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 🔐 Report a security vulnerability
-    url: https://github.com/OWNER/notewell/security/advisories/new
+    url: https://github.com/rhk2yjps2y-dev/notewell/security/advisories/new
     about: Please report security issues privately, not as public issues.
   - name: 💬 Questions & ideas
-    url: https://github.com/OWNER/notewell/discussions
+    url: https://github.com/rhk2yjps2y-dev/notewell/discussions
     about: Ask questions and share setups in Discussions.

@@ -5,7 +5,7 @@ Notewell handles some of the most sensitive data there is, so we take security r
 ## Reporting a vulnerability
 
 **Please do not open a public issue.** Report vulnerabilities privately through
-[GitHub Security Advisories](https://github.com/OWNER/notewell/security/advisories/new).
+[GitHub Security Advisories](https://github.com/rhk2yjps2y-dev/notewell/security/advisories/new).
 
 Please include:
 - a description of the issue and its impact

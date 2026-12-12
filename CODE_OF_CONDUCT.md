@@ -23,7 +23,7 @@ Examples of unacceptable behavior:
 ## Enforcement
 
 Report unacceptable behavior to the maintainers through a private
-[security advisory](https://github.com/OWNER/notewell/security/advisories/new) or by contacting a maintainer directly. All complaints will be reviewed promptly and fairly, and the reporter's privacy will be respected. Maintainers may remove, edit or reject contributions, and may temporarily or permanently ban contributors whose behavior they find harmful.
+[security advisory](https://github.com/rhk2yjps2y-dev/notewell/security/advisories/new) or by contacting a maintainer directly. All complaints will be reviewed promptly and fairly, and the reporter's privacy will be respected. Maintainers may remove, edit or reject contributions, and may temporarily or permanently ban contributors whose behavior they find harmful.
 
 ## Attribution
 

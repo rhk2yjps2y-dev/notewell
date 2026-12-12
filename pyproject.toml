@@ -40,9 +40,9 @@ dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11"]
 notewell = "notewell.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/OWNER/notewell"
-Issues = "https://github.com/OWNER/notewell/issues"
-Changelog = "https://github.com/OWNER/notewell/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/rhk2yjps2y-dev/notewell"
+Issues = "https://github.com/rhk2yjps2y-dev/notewell/issues"
+Changelog = "https://github.com/rhk2yjps2y-dev/notewell/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/notewell"]

@@ -5,9 +5,9 @@
 **The open-source, self-hostable AI medical scribe.**
 Record a visit → transcribe it → get a draft clinical note you can review, edit and paste into your EHR.
 
-[![CI](https://github.com/OWNER/notewell/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/notewell/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/OWNER/notewell/actions/workflows/codeql.yml/badge.svg)](https://github.com/OWNER/notewell/actions/workflows/codeql.yml)
-[![Docker](https://github.com/OWNER/notewell/actions/workflows/docker.yml/badge.svg)](https://github.com/OWNER/notewell/pkgs/container/notewell)
+[![CI](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/ci.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/codeql.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/codeql.yml)
+[![Docker](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/docker.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/pkgs/container/notewell)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -38,7 +38,7 @@ Record a visit → transcribe it → get a draft clinical note you can review, e
 ### Docker (recommended)
 
 ```bash
-git clone https://github.com/OWNER/notewell.git && cd notewell
+git clone https://github.com/rhk2yjps2y-dev/notewell.git && cd notewell
 cp .env.example .env              # pick your providers
 docker compose up -d              # → http://localhost:8000
 # fully local, with Ollama:
@@ -94,7 +94,7 @@ The backend is a small [FastAPI](https://fastapi.tiangolo.com) app in [`src/note
 - [ ] FHIR `DocumentReference` export
 - [ ] Desktop app packaging
 
-Have an idea? [Open a feature request](https://github.com/OWNER/notewell/issues/new/choose).
+Have an idea? [Open a feature request](https://github.com/rhk2yjps2y-dev/notewell/issues/new/choose).
 
 ## 🤝 Contributing
 

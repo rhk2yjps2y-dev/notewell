@@ -1,7 +1,7 @@
 services:
   notewell:
     build: .
-    # or use the published image: ghcr.io/OWNER/notewell:latest
+    # or use the published image: ghcr.io/rhk2yjps2y-dev/notewell:edge
     ports:
       - "127.0.0.1:8000:8000"
     env_file: .env
