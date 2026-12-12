@@ -1,0 +1,65 @@
+name: Chrome extension
+
+# Tests the Chrome extension end to end in Chromium (sign-in, recording with a fake microphone,
+# note sections, inserting into a test EMR page) and packages it for the Chrome Web Store.
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+    paths: ["apps/chrome-extension/**", "src/quillbird/main.py", "tools/build_extension.py", ".github/workflows/extension.yml"]
+  pull_request:
+    paths: ["apps/chrome-extension/**", "src/quillbird/main.py", "tools/build_extension.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension:
+    name: Test and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          pip install -e .
+          cd apps/chrome-extension/test && npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Check the manifest
+        run: python tools/build_extension.py --check
+      - name: End-to-end test
+        run: node apps/chrome-extension/test/e2e.mjs screenshots
+        env:
+          QUILLBIRD_PYTHON: python
+      - name: Package
+        run: python tools/build_extension.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuillBird-Chrome-extension
+          path: dist/*.zip
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extension-screenshots
+          path: screenshots/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Several workflows attach files to the same release: create it only once.
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag || gh release view "$GITHUB_REF_NAME" >/dev/null
+          gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber

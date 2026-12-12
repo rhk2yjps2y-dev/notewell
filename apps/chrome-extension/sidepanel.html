@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuillBird</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><span>QuillBird</span></div>
+    <div class="top-actions" id="top-actions" hidden>
+      <span class="who" id="who"></span>
+      <button class="icon" id="btn-settings" title="Settings" aria-label="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="status" hidden></div>
+
+  <!-- QuillBird isn't running / can't be reached -->
+  <section class="view" id="view-offline" hidden>
+    <h1>Start QuillBird</h1>
+    <p class="muted">The extension works with the QuillBird app, which does the transcribing and keeps your notes private on this computer.</p>
+    <ol class="steps">
+      <li>Open the <b>QuillBird</b> app (on a Chromebook, it's in the Linux apps folder).</li>
+      <li>Leave its window open while you work.</li>
+    </ol>
+    <button class="primary" id="btn-retry">Try again</button>
+    <p class="small muted">Looking for QuillBird at <code id="offline-url"></code>. <button class="link" data-open-settings>Change</button></p>
+  </section>
+
+  <!-- Sign in -->
+  <section class="view" id="view-signin" hidden>
+    <h1>Sign in</h1>
+    <form id="signin-form" class="stack" autocomplete="on">
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <label id="totp-row" hidden>6-digit code from your authenticator app<input name="totp" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <p class="small muted">First time? <button class="link" id="btn-open-app">Open QuillBird</button> to create the administrator account, then sign in here.</p>
+  </section>
+
+  <!-- Account needs setup in the full app -->
+  <section class="view" id="view-finish" hidden>
+    <h1>Finish setting up</h1>
+    <p id="finish-text" class="muted"></p>
+    <button class="primary" id="btn-finish-open">Open QuillBird</button>
+    <button class="ghost" id="btn-finish-retry">I've done it</button>
+  </section>
+
+  <!-- Record and write a note -->
+  <section class="view" id="view-main" hidden>
+    <div class="stack" id="setup-block">
+      <label>Patient<input id="label" maxlength="200" placeholder="Initials or a short label, e.g. J.D. knee"></label>
+      <label>Note type<select id="template"></select></label>
+    </div>
+
+    <div class="recorder" id="recorder">
+      <button class="record" id="btn-record" aria-label="Start recording">
+        <span class="dot"></span><span id="record-text">Start recording</span>
+      </button>
+      <div class="rec-live" id="rec-live" hidden>
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="timer" id="timer">0:00</span>
+        <button class="ghost" id="btn-pause">Pause</button>
+        <button class="primary" id="btn-stop">Done</button>
+      </div>
+      <p class="small muted" id="rec-hint">Get the patient's consent before recording. Keep this panel open while recording.</p>
+    </div>
+
+    <div class="busy" id="busy" hidden><span class="spinner" aria-hidden="true"></span><span id="busy-text">Working…</span></div>
+
+    <details class="transcript" id="transcript-box" hidden>
+      <summary>Transcript</summary>
+      <textarea id="transcript" rows="8"></textarea>
+      <div class="row"><button class="ghost" id="btn-save-transcript">Save transcript</button></div>
+    </details>
+
+    <div class="row" id="generate-row" hidden>
+      <button class="primary wide" id="btn-generate">Write note</button>
+    </div>
+
+    <div id="note-block" hidden>
+      <div class="note-head">
+        <h2>Draft note</h2>
+        <div class="row">
+          <button class="ghost" id="btn-edit">Edit</button>
+          <button class="ghost" id="btn-copy-all">Copy all</button>
+          <button class="primary" id="btn-insert-all">Insert all</button>
+        </div>
+      </div>
+      <p class="small muted">Click a text box in your EMR, then press <b>Insert</b>. Or right-click the box and choose <b>QuillBird</b>. Review everything before you sign the note.</p>
+      <div id="sections"></div>
+      <div id="edit-block" hidden>
+        <textarea id="note-edit" rows="16"></textarea>
+        <div class="row"><button class="ghost" id="btn-cancel-edit">Cancel</button><button class="primary" id="btn-save-note">Save</button></div>
+      </div>
+      <button class="ghost wide" id="btn-new">Start a new session</button>
+    </div>
+
+    <details class="recent" id="recent-box">
+      <summary>Recent sessions</summary>
+      <ul id="recent"></ul>
+    </details>
+  </section>
+
+  <!-- Settings -->
+  <section class="view" id="view-settings" hidden>
+    <h1>Settings</h1>
+    <form id="settings-form" class="stack">
+      <label>QuillBird address<input id="server" type="url" required></label>
+      <p class="small muted">Leave this as <code>http://127.0.0.1:47321</code> when the QuillBird app runs on this computer.</p>
+      <div class="row"><button class="ghost" type="button" id="btn-settings-back">Back</button><button class="primary" type="submit">Save</button></div>
+    </form>
+    <hr>
+    <h2>Your EMR</h2>
+    <p class="small muted">Let the <b>Insert</b> buttons fill in notes on your EMR's website. QuillBird only types into the text box you choose, and only when you press Insert.</p>
+    <form id="emr-form" class="row">
+      <input id="emr" placeholder="e.g. app.webpt.com" aria-label="EMR web address">
+      <button class="primary" type="submit">Allow</button>
+    </form>
+    <ul class="sites" id="sites"></ul>
+    <hr>
+    <p class="small muted">Shortcuts: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> opens QuillBird, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> inserts the note into the selected text box. <button class="link" id="btn-shortcuts">Change shortcuts</button></p>
+    <button class="ghost wide" id="btn-signout" hidden>Sign out</button>
+    <p class="small muted">Notes are kept only in memory while the browser is open, and are cleared when you sign out or close the browser. The extension talks only to your QuillBird app and sends nothing anywhere else.</p>
+  </section>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

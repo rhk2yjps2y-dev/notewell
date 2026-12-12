@@ -5,7 +5,7 @@
 **The private AI scribe for physical therapy clinics, running on the clinic's own computers.**
 Record a session → transcribe it → get a draft PT note you can review, edit and paste into your EHR.
 
-**[Website](https://quillbird.github.io/)** · **[Desktop app](docs/DESKTOP.md)** · **[Development](docs/DEVELOPMENT.md)**
+**[Website](https://quillbird.github.io/)** · **[Desktop app](docs/DESKTOP.md)** · **[Chromebook](docs/CHROMEBOOK.md)** · **[Chrome extension](docs/CHROME_EXTENSION.md)** · **[Development](docs/DEVELOPMENT.md)**
 
 [![CI](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/ci.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/ci.yml)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-black.svg)](LICENSE)
@@ -37,6 +37,8 @@ Record a session → transcribe it → get a draft PT note you can review, edit 
 - 🔒 **Fully local mode:** [faster-whisper](https://github.com/SYSTRAN/faster-whisper) for speech-to-text and [Ollama](https://ollama.com) for notes. No audio or text leaves your machine.
 - ☁️ **Cloud mode:** [Claude](https://www.anthropic.com/claude) for high-quality notes. It's one environment variable to switch.
 - ✏️ **Review and edit:** transcript and note side by side, autosave, regenerate with extra instructions, and copy the whole note or one section at a time.
+- 🧩 **Chrome extension:** QuillBird in a side panel next to any web EMR. Record, then insert each note section straight into the matching EMR box (button, right-click or `Alt+Shift+N`).
+- 💻 **Runs on clinic laptops:** Mac, Windows and Chromebook apps, with transcription on the device.
 - ⌨️ **Keyboard shortcuts:** `N` new visit, `R` record or stop, `Ctrl/⌘ + Enter` generate.
 - 🎨 **Make it yours:** a clean, minimal interface with light and dark mode and a color wheel for the accent color. It works on phones and tablets.
 - 🛡️ **Built for HIPAA's technical safeguards:** individual accounts, optional two-factor authentication, account lockout, automatic sign-out, AES-256 encryption of every note at rest, a tamper-evident audit log and strict security headers. See [docs/HIPAA.md](docs/HIPAA.md).
@@ -69,6 +71,11 @@ quillbird                          # → http://127.0.0.1:8000
 On first start, QuillBird prints a **one-time setup code** in its log. Open the app, enter the code and create the first administrator. Administrators add everyone else from **Settings → Users**.
 
 For Claude, either sign in with `ant auth login` or set `ANTHROPIC_API_KEY` in `.env`.
+
+## 💻 Chromebook and Chrome extension
+
+- **Chromebook:** install the QuillBird `.deb` in ChromeOS's Linux environment and it runs on the Chromebook like on a laptop. See [docs/CHROMEBOOK.md](docs/CHROMEBOOK.md).
+- **Chrome extension** ([`apps/chrome-extension`](apps/chrome-extension)): a side panel beside the EMR that records, shows the note in sections and inserts them into the EMR. Works in Chrome and Edge on Chromebooks, Macs and PCs. See [docs/CHROME_EXTENSION.md](docs/CHROME_EXTENSION.md).
 
 ## 📱 iPhone and iPad
 
@@ -115,7 +122,8 @@ The backend is a small [FastAPI](https://fastapi.tiangolo.com) app in [`src/quil
 - [ ] Custom templates editable from the UI
 - [ ] Multi-language visits
 - [ ] FHIR `DocumentReference` export
-- [x] Desktop app for clinic laptops (macOS and Windows)
+- [x] Desktop app for clinic laptops (macOS, Windows and Chromebook)
+- [x] Chrome extension that inserts notes into web EMRs
 - [ ] License keys and seat management
 
 ## 🧑‍💻 Development

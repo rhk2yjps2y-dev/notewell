@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "QuillBird",
+  "short_name": "QuillBird",
+  "version": "0.1.0",
+  "description": "Your private PT scribe beside any EMR: record the session, get a draft note, insert it into the chart.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open QuillBird",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["sidePanel", "storage", "contextMenus", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:47321/*", "http://localhost:47321/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+Q" },
+      "description": "Open QuillBird"
+    },
+    "insert-note": {
+      "suggested_key": { "default": "Alt+Shift+N" },
+      "description": "Insert the current note into the selected text box"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src http://127.0.0.1:47321 http://localhost:47321 https: http:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

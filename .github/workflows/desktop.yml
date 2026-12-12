@@ -1,7 +1,8 @@
 name: Desktop app
 
-# Builds the QuillBird desktop app for macOS (Apple silicon) and Windows, checks that the packaged
-# app starts and transcribes offline, and produces a .dmg and a Windows installer.
+# Builds the QuillBird desktop app for macOS (Apple silicon), Windows and Linux (Chromebooks), checks
+# that the packaged app starts and transcribes offline, and produces a .dmg, a Windows installer and
+# .deb packages. Linux builds on Ubuntu 22.04 so the app runs on ChromeOS's Debian 12 and newer.
 # Runs on version tags (attached to the GitHub release) and on demand from the Actions tab.
 # macOS minutes count 10x and Windows 2x against a private repo's allowance, hence no push trigger.
 on:
@@ -22,6 +23,12 @@ jobs:
             name: macOS
           - os: windows-latest
             name: Windows
+          - os: ubuntu-22.04
+            name: Linux-x64
+            arch: amd64
+          - os: ubuntu-22.04-arm
+            name: Linux-arm64
+            arch: arm64
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.name }}
     timeout-minutes: 60
@@ -30,6 +37,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Window support (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y libtk8.6
+          python -c "import tkinter; print('Tk', tkinter.TkVersion)"
       - name: Install
         run: |
           python -m pip install --upgrade pip
@@ -54,6 +66,20 @@ jobs:
         if: runner.os == 'Windows'
         run: python packaging/test/e2e.py dist/QuillBird/QuillBird.exe
 
+      - name: Test and package (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          dist/QuillBird/QuillBird --smoke-test
+          python packaging/test/e2e.py dist/QuillBird/QuillBird
+          packaging/linux/build_deb.sh "${{ steps.v.outputs.version }}" "${{ matrix.arch }}"
+      - name: Install the .deb on Debian 12 (ChromeOS's Linux) and start it
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$PWD/dist:/dist:ro" debian:bookworm bash -euc '
+            apt-get update -qq && apt-get install -y -qq /dist/quillbird_*.deb >/dev/null
+            QUILLBIRD_DATA_DIR=/tmp/qb quillbird --smoke-test
+            test -f /usr/share/applications/quillbird.desktop'
+
       - name: Make .dmg
         if: runner.os == 'macOS'
         run: |
@@ -72,6 +98,7 @@ jobs:
           path: |
             dist/*.dmg
             dist/*-Setup.exe
+            dist/*.deb
           retention-days: 14
           if-no-files-found: error
 
@@ -81,6 +108,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          # Several workflows attach files to the same release: create it only once.
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag || gh release view "$GITHUB_REF_NAME" >/dev/null
           shopt -s nullglob
-          gh release upload "$GITHUB_REF_NAME" dist/*.dmg dist/*-Setup.exe --clobber
+          gh release upload "$GITHUB_REF_NAME" dist/*.dmg dist/*-Setup.exe dist/*.deb --clobber

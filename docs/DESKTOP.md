@@ -1,6 +1,8 @@
 # QuillBird desktop app
 
-QuillBird for clinic laptops: a normal Mac or Windows app. Everything runs on the laptop.
+QuillBird for clinic laptops: a normal Mac or Windows app, or a Linux app on Chromebooks (see
+[CHROMEBOOK.md](CHROMEBOOK.md)). Everything runs on the laptop. The
+[Chrome extension](CHROME_EXTENSION.md) adds a side panel next to the EMR.
 
 ## How it works
 
@@ -15,6 +17,7 @@ QuillBird for clinic laptops: a normal Mac or Windows app. Everything runs on th
 - **Data** lives in the user's app-data folder, encrypted with AES-256:
   - macOS: `~/Library/Application Support/QuillBird`
   - Windows: `%LOCALAPPDATA%\QuillBird`
+  - Chromebook / Linux: `~/.local/share/quillbird`
 - The **encryption key** is kept in the macOS Keychain or Windows Credential Manager, not next to
   the data, so copying the data folder alone doesn't expose anything.
 - Visits are deleted automatically after 30 days. Every sign-in and every time a visit is opened,
@@ -50,7 +53,8 @@ record. Don't back the data folder up to cloud storage.
 
 Builds run in GitHub Actions (**Desktop app** workflow): on a version tag, or from the Actions tab
 with **Run workflow**. Each run tests the packaged app (it starts and transcribes a sample visit
-offline) and produces a `.dmg` and a Windows installer as downloadable artifacts. On a tag they
+offline) and produces a `.dmg`, a Windows installer and Linux `.deb` packages (x64 and ARM, for
+Chromebooks; each is also installed and started on Debian 12) as downloadable artifacts. On a tag they
 are attached to the GitHub release.
 
 Locally:

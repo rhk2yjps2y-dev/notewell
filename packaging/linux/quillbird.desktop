@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=QuillBird
+GenericName=AI scribe
+Comment=Private AI scribe for physical therapy notes
+Exec=/opt/quillbird/QuillBird
+Icon=quillbird
+Terminal=false
+Categories=Office;MedicalSoftware;
+StartupWMClass=QuillBird

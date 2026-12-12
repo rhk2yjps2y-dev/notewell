@@ -58,6 +58,11 @@ patient information**: only opaque visit IDs. Administrators can browse, verify 
 - Session tokens are random 256-bit values, kept in an `HttpOnly`, `SameSite=Strict` cookie (`Secure`
   over HTTPS). The server stores only a SHA-256 hash of each token. Changing a password signs out every
   other device.
+- The Chrome extension signs in with the same kind of session token, returned to it instead of set
+  as a cookie and sent in an `Authorization: Bearer` header. It keeps the token in Chrome's
+  memory-only session storage (never on disk, not readable by web pages), and the same inactivity
+  and maximum-age limits apply. Requests from an extension origin are accepted only without a
+  session cookie, so a signed-in browser session can't be used from another origin.
 
 ### 164.312(e): Transmission security
 

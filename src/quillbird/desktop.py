@@ -203,7 +203,7 @@ def run_window(server: Server, log_path: Path) -> None:
     import tkinter as tk
     from tkinter import ttk
 
-    root = tk.Tk()
+    root = tk.Tk(className=APP_NAME)  # window class, so launchers match it to the app
     root.title(APP_NAME)
     root.resizable(False, False)
     small = None
@@ -282,6 +282,14 @@ def run_window(server: Server, log_path: Path) -> None:
     root.mainloop()
 
 
+def window_available() -> bool:
+    try:
+        import tkinter  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
 # ---------- Entry point ----------
 
 
@@ -334,6 +342,10 @@ def main(argv: list[str] | None = None) -> None:
         finally:
             server.stop()
         sys.exit(0 if ok else 1)
+
+    if not args.headless and not window_available():
+        log.warning("No window support on this system; QuillBird runs in the background.")
+        args.headless = True
 
     if args.headless:
         if server.setup_code:

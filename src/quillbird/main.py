@@ -45,6 +45,7 @@ SESSION_COOKIE = "qb_session"
 USERNAME_RE = re.compile(r"^[A-Za-z0-9._@-]{3,50}$")
 MAX_TEXT = 500_000
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+EXTENSION_ORIGINS = ("chrome-extension://",)
 CSP = (
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; "
     "media-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; "
@@ -65,6 +66,9 @@ class LoginBody(BaseModel):
     username: str = Field(max_length=50)
     password: str = Field(max_length=256)
     totp: str = Field("", max_length=12)
+    # The browser extension asks for its session token in the response instead of a cookie,
+    # and sends it back in an Authorization: Bearer header.
+    token: bool = False
 
 
 class PasswordBody(BaseModel):
@@ -195,7 +199,18 @@ def create_app(
         path = request.url.path
         if request.method not in SAFE_METHODS and path.startswith("/api/"):
             origin = request.headers.get("origin")
-            if origin and urlsplit(origin).netloc != request.headers.get("host"):
+            # The extension's requests carry no cookie (only a bearer token), so a different
+            # origin can't be used to ride on a signed-in browser session.
+            from_extension = (
+                origin is not None
+                and origin.startswith(EXTENSION_ORIGINS)
+                and SESSION_COOKIE not in request.cookies
+            )
+            if (
+                origin
+                and urlsplit(origin).netloc != request.headers.get("host")
+                and not from_extension
+            ):
                 return JSONResponse({"detail": "Cross-site request blocked."}, status_code=403)
         response = await call_next(request)
         h = response.headers
@@ -237,8 +252,12 @@ def create_app(
             "last_login_at": u["last_login_at"],
         }
 
-    def start_session(request: Request, response: Response, user: dict[str, Any]) -> None:
+    def start_session(
+        request: Request, response: Response, user: dict[str, Any], cookie: bool = True
+    ) -> str:
         token = sessions.create(user["id"], ip_of(request), request.headers.get("user-agent", ""))
+        if not cookie:
+            return token
         response.set_cookie(
             SESSION_COOKIE,
             token,
@@ -248,9 +267,16 @@ def create_app(
             samesite="strict",
             path="/",
         )
+        return token
+
+    def request_token(request: Request) -> str | None:
+        auth = request.headers.get("authorization", "")
+        if auth[:7].lower() == "bearer ":
+            return auth[7:].strip() or None
+        return request.cookies.get(SESSION_COOKIE)
 
     def session_user(request: Request) -> dict[str, Any] | None:
-        token = request.cookies.get(SESSION_COOKIE)
+        token = request_token(request)
         if not token:
             return None
         uid = sessions.validate(token)
@@ -412,14 +438,17 @@ def create_app(
                 return fail("wrong 2FA code", totp_required=True)
             users.update(user["id"], totp_last_step=step)
         users.update(user["id"], failed_logins=0, locked_until=0, last_login_at=now_iso())
-        start_session(request, response, user)
-        audit.record("login", user=user, ip=ip)
-        return {"user": public_user(users.get(user["id"]) or user)}
+        token = start_session(request, response, user, cookie=not body.token)
+        audit.record("login", user=user, ip=ip, detail="browser extension" if body.token else "")
+        result: dict[str, Any] = {"user": public_user(users.get(user["id"]) or user)}
+        if body.token:
+            result["token"] = token
+        return result
 
     @app.post("/api/auth/logout", status_code=204)
     def logout(request: Request, response: Response) -> None:
         user = session_user(request)
-        token = request.cookies.get(SESSION_COOKIE)
+        token = request_token(request)
         if token:
             sessions.delete(token)
         response.delete_cookie(SESSION_COOKIE, path="/")

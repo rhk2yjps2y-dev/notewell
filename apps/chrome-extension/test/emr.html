@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Test EMR</title></head>
+<body>
+  <h1>Test EMR</h1>
+  <label>Subjective <textarea id="subjective" rows="4" cols="60"></textarea></label>
+  <div id="rich" contenteditable="true" style="border:1px solid #ccc;min-height:60px"></div>
+  <iframe id="frame" srcdoc="<textarea id='inner' rows='4' cols='40'></textarea>"></iframe>
+  <script>
+    window.inputEvents = 0;
+    document.getElementById("subjective").addEventListener("input", () => window.inputEvents++);
+  </script>
+</body></html>

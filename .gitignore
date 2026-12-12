@@ -28,3 +28,4 @@ data/
 .idea/
 .DS_Store
 packaging/build/
+node_modules/

@@ -14,6 +14,14 @@ All notable changes to this project are documented here. The format follows
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Added
+- **Chromebook app:** the desktop app as a `.deb` for ChromeOS's Linux environment (x64 and
+  ARM), built and tested in CI, including an install on Debian 12. See
+  [docs/CHROMEBOOK.md](docs/CHROMEBOOK.md).
+- **Chrome extension:** QuillBird in Chrome's side panel next to the EMR. Records the session,
+  shows the note by section and inserts sections into EMR text boxes (button, right-click menu or
+  `Alt+Shift+N`). Signs in with a bearer token kept only in memory. See
+  [docs/CHROME_EXTENSION.md](docs/CHROME_EXTENSION.md).
+- PT note templates (daily note, initial evaluation, progress report, discharge summary).
 - **Desktop app for clinic laptops** (macOS and Windows): runs QuillBird privately on
   `127.0.0.1`, keeps the encryption key in the OS keychain, bundles the Whisper model for offline
   transcription, and builds a `.dmg` and Windows installer in CI. See [docs/DESKTOP.md](docs/DESKTOP.md).
