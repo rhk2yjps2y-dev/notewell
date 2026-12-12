@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🩺 Quillbird
+# 🩺 QuillBird
 
 **The open-source, self-hostable AI medical scribe.**
 Record a visit → transcribe it → get a draft clinical note you can review, edit and paste into your EHR.
@@ -17,12 +17,20 @@ Record a visit → transcribe it → get a draft clinical note you can review, e
 </div>
 
 > [!WARNING]
-> Quillbird drafts documentation. It is **not** a medical device and does not give medical advice.
+> QuillBird drafts documentation. It is **not** a medical device and does not give medical advice.
 > A licensed clinician must review every note before it enters a medical record. If you handle real
 > patient data, **you** are responsible for HIPAA/GDPR compliance, including a BAA with any cloud
 > provider you enable. See [docs/PRIVACY.md](docs/PRIVACY.md).
 
-![Quillbird screenshot](docs/screenshot.png)
+![QuillBird screenshot](docs/screenshot.png)
+
+<details><summary>Dark mode, recording, and the color picker</summary>
+
+![Dark mode](docs/screenshot-dark.png)
+![Recording](docs/screenshot-recording.png)
+![Appearance settings with a color wheel](docs/screenshot-colors.png)
+
+</details>
 
 ## ✨ Features
 
@@ -32,9 +40,10 @@ Record a visit → transcribe it → get a draft clinical note you can review, e
 - ☁️ **Cloud mode:** [Claude](https://www.anthropic.com/claude) for high-quality notes. It's one environment variable to switch.
 - ✏️ **Review and edit:** transcript and note side by side, autosave, regenerate with extra instructions, and copy the whole note or one section at a time.
 - ⌨️ **Keyboard shortcuts:** `N` new visit, `R` record or stop, `Ctrl/⌘ + Enter` generate.
-- 🌗 **Light and dark mode**, and it works on phones and tablets.
+- 🎨 **Make it yours:** a clean, minimal interface with light and dark mode and a color wheel for the accent color. It works on phones and tablets.
+- 🛡️ **Built for HIPAA's technical safeguards:** individual accounts, optional two-factor authentication, account lockout, automatic sign-out, AES-256 encryption of every note at rest, a tamper-evident audit log and strict security headers. See [docs/HIPAA.md](docs/HIPAA.md).
 - 🗂️ **Visit history** in a local SQLite file, with **automatic retention purging** (30 days by default).
-- 🧱 **No telemetry and no accounts.** You can protect the server with an optional bearer token.
+- 🧱 **No telemetry.** Nothing phones home.
 - 🐳 **Docker image** and Compose file, including an Ollama sidecar profile.
 
 ## 🚀 Quick start
@@ -59,6 +68,8 @@ cp .env.example .env
 quillbird                          # → http://127.0.0.1:8000
 ```
 
+On first start, QuillBird prints a **one-time setup code** in its log. Open the app, enter the code and create the first administrator. Administrators add everyone else from **Settings → Users**.
+
 For Claude, either sign in with `ant auth login` or set `ANTHROPIC_API_KEY` in `.env`.
 
 ## ⚙️ Configuration
@@ -73,7 +84,10 @@ All settings are environment variables (or `.env`). The most useful ones are lis
 | `QUILLBIRD_ANTHROPIC_MODEL` | `claude-opus-5-5` | Claude model ID |
 | `QUILLBIRD_OLLAMA_MODEL` | `llama3.1` | Any model you've pulled in Ollama |
 | `QUILLBIRD_RETENTION_DAYS` | `30` | Visits older than this are deleted at startup (`0` keeps them forever) |
-| `QUILLBIRD_API_TOKEN` | *(unset)* | If set, the UI and API require this token |
+| `QUILLBIRD_REQUIRE_2FA` | `false` | Require every user to set up two-factor authentication |
+| `QUILLBIRD_SESSION_IDLE_MINUTES` | `15` | Automatic sign-out after this much inactivity |
+| `QUILLBIRD_ENCRYPTION_KEY` | *(unset)* | Base64 key for encrypting notes. If unset, one is created in `data/secret.key`. **Back it up.** |
+| `QUILLBIRD_TLS_CERTFILE` / `QUILLBIRD_TLS_KEYFILE` | *(unset)* | Serve HTTPS directly (or put a TLS proxy in front) |
 | `QUILLBIRD_HOST` / `QUILLBIRD_PORT` | `127.0.0.1` / `8000` | Bind address |
 
 ## 🏗️ How it works
@@ -87,7 +101,7 @@ Browser (MediaRecorder) ──audio──▶ /api/transcribe ──▶ faster-wh
                                 SQLite (data/quillbird.db)
 ```
 
-The backend is a small [FastAPI](https://fastapi.tiangolo.com) app in [`src/quillbird`](src/quillbird), and the UI is dependency-free HTML/JS in [`src/quillbird/static`](src/quillbird/static). Interactive API docs are served at `/docs`.
+The backend is a small [FastAPI](https://fastapi.tiangolo.com) app in [`src/quillbird`](src/quillbird), and the UI is dependency-free HTML/JS in [`src/quillbird/static`](src/quillbird/static). Interactive API docs are off by default; set `QUILLBIRD_ENABLE_API_DOCS=true` to serve them at `/docs` during development.
 
 ## 🗺️ Roadmap
 
@@ -110,4 +124,4 @@ Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.m
 
 ## 📄 License
 
-[Apache 2.0](LICENSE). The bundled [Figtree](https://github.com/erikdkennedy/figtree) font is under the SIL Open Font License ([OFL.txt](src/quillbird/static/fonts/OFL.txt)). Quillbird is an independent project and is not affiliated with any commercial scribe product.
+[Apache 2.0](LICENSE). The bundled [Figtree](https://github.com/erikdkennedy/figtree) font is under the SIL Open Font License ([OFL.txt](src/quillbird/static/fonts/OFL.txt)). QuillBird is an independent project and is not affiliated with any commercial scribe product.

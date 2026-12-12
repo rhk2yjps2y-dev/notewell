@@ -12,7 +12,7 @@ dist/
 .coverage
 htmlcov/
 
-# Quillbird runtime data: NEVER commit (may contain patient information)
+# QuillBird runtime data: NEVER commit (may contain patient information)
 data/
 *.db
 *.webm

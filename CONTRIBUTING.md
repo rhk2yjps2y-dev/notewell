@@ -1,4 +1,4 @@
-# Contributing to Quillbird
+# Contributing to QuillBird
 
 Thanks for helping build an open, trustworthy medical scribe! 🎉
 

@@ -34,7 +34,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Quillbird version
+      label: QuillBird version
       description: Shown at the bottom of the sidebar, or in `/api/health`.
     validations:
       required: true

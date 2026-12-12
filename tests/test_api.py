@@ -1,26 +1,30 @@
 from __future__ import annotations
 
+import os
 from datetime import UTC, datetime, timedelta
 
-from fastapi.testclient import TestClient
-
-from quillbird.db import VisitStore
-from quillbird.main import create_app
+from quillbird.crypto import Keyring
+from quillbird.db import Database, UserStore, VisitStore
 
 
-def test_health(client):
-    r = client.get("/api/health")
+def test_health_reveals_nothing(anon):
+    r = anon.get("/api/health")
     assert r.status_code == 200
-    assert r.json()["transcriber"] == "fake-stt"
-    assert r.json()["auth_required"] is False
+    assert r.json() == {"status": "ok"}
 
 
-def test_index_served(client):
-    r = client.get("/")
+def test_index_served(anon):
+    r = anon.get("/")
     assert r.status_code == 200
-    assert "Quillbird" in r.text
-    assert client.get("/static/favicon.svg").status_code == 200
-    assert client.get("/static/fonts/figtree-latin.woff2").status_code == 200
+    assert "QuillBird" in r.text
+    assert anon.get("/static/favicon.svg").status_code == 200
+    assert anon.get("/static/fonts/figtree-latin.woff2").status_code == 200
+
+
+def test_config(client):
+    body = client.get("/api/config").json()
+    assert body["transcriber"] == "fake-stt"
+    assert body["llm"] == "fake-llm"
 
 
 def test_templates(client):
@@ -85,22 +89,16 @@ def test_generate_requires_transcript(client):
     assert client.post(f"/api/visits/{v['id']}/generate", json={}).status_code == 422
 
 
-def test_api_token(settings, stt, llm):
-    settings.api_token = "s3cret"
-    with TestClient(create_app(settings, transcriber=stt, generator=llm)) as c:
-        assert c.get("/api/health").json()["auth_required"] is True
-        assert c.get("/api/visits").status_code == 401
-        assert c.get("/api/visits", headers={"Authorization": "Bearer wrong"}).status_code == 401
-        assert c.get("/api/visits", headers={"Authorization": "Bearer s3cret"}).status_code == 200
-
-
 def test_retention_purge(tmp_path):
-    store = VisitStore(tmp_path / "x.db")
-    old = store.create(label="old")
-    store.create(label="new")
+    db = Database(tmp_path / "x.db")
+    cipher = Keyring(os.urandom(32)).field
+    uid = UserStore(db, cipher).create("a", "x", "admin", must_change=False)["id"]
+    store = VisitStore(db, cipher)
+    old = store.create(uid, label="old")
+    store.create(uid, label="new")
     long_ago = (datetime.now(UTC) - timedelta(days=60)).isoformat(timespec="seconds")
-    with store._conn() as c:
+    with db.conn() as c:
         c.execute("UPDATE visits SET created_at = ? WHERE id = ?", (long_ago, old["id"]))
     assert store.purge_older_than(30) == 1
-    assert [v["label"] for v in store.list()] == ["new"]
+    assert [v["label"] for v in store.list(uid)] == ["new"]
     assert store.purge_older_than(0) == 0

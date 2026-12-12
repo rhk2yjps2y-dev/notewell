@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quillbird: open-source AI medical scribe</title>
-<meta name="description" content="Quillbird is a free, open-source, self-hostable AI medical scribe. Record a visit, transcribe it locally with Whisper, and get a draft SOAP, H&P, progress or therapy note to review and paste into your EHR.">
-<meta property="og:title" content="Quillbird: open-source AI medical scribe">
+<title>QuillBird: open-source AI medical scribe</title>
+<meta name="description" content="QuillBird is a free, open-source, self-hostable AI medical scribe. Record a visit, transcribe it locally with Whisper, and get a draft SOAP, H&P, progress or therapy note to review and paste into your EHR.">
+<meta property="og:title" content="QuillBird: open-source AI medical scribe">
 <meta property="og:description" content="Record a visit, transcribe it on your own machine, and get a draft clinical note. Free, self-hosted, Apache 2.0.">
 <meta property="og:image" content="assets/screenshot.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -14,9 +14,9 @@
 <style>
 @font-face{font-family:"Figtree";src:url("assets/figtree-latin.woff2") format("woff2");font-weight:400 800;font-display:swap}
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b1317);--ink:light-dark(#0f1d24,#e7eef1);--muted:light-dark(#53636b,#93a6af);
-  --line:light-dark(#e1e8eb,#203039);--sunk:light-dark(#f2f6f7,#111d23);
-  --brand:#0b4f6c;--deep:light-dark(#0b4f6c,#08202a);--accent:#ff5a4e;--mint:#6fe0a8;
+  --bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f5f5f5);--muted:light-dark(#5c5f66,#a3a3a3);
+  --line:light-dark(#e3e5e9,#262626);--sunk:light-dark(#f5f6f8,#141414);
+  --brand:#1f5fd6;--black:#0a0a0a;--soft:#e3ebfc;--grey:#a3a3a3;--mint:#6fe0a8;
   --font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -34,13 +34,13 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .12s,filter .12s;border:1px solid transparent}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .btn svg{width:20px;height:20px;flex:none}
-.btn.coral{background:var(--accent);color:#fff}
+.btn.coral{background:var(--black);color:#fff}
 .btn.line{border-color:rgb(255 255 255 / .35);color:#fff}
 .btn.dark{background:var(--ink);color:var(--bg)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:3px solid #7aa5ff;outline-offset:3px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+.nav{position:sticky;top:0;z-index:10;background:var(--black);color:#fff}
 .nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
 .logo img{border-radius:8px}
@@ -50,12 +50,12 @@ p{margin:0}
 @media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
 
 /* hero */
-.hero{background:var(--deep);color:#fff;padding-top:clamp(40px,6vw,80px);overflow:hidden;position:relative}
+.hero{background:var(--brand);color:#fff;padding-top:clamp(40px,6vw,80px);overflow:hidden;position:relative}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;text-align:center;justify-items:center}
 .hero h1{font-size:clamp(38px,6.2vw,72px);max-width:15ch}
-.hero .lede{color:#cfe5ee;margin-inline:auto}
+.hero .lede{color:var(--soft);margin-inline:auto}
 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px;font-weight:600;color:#cfe5ee}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px;font-weight:600;color:var(--soft)}
 .pills span{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;background:rgb(255 255 255 / .08)}
 .pills i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
 .shot{position:relative;width:100%;max-width:1160px;margin-top:8px}
@@ -66,7 +66,6 @@ p{margin:0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px;position:relative}
 .step{position:relative;padding-top:64px}
 .step .n{position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--brand);color:#fff;z-index:1}
-.step:nth-child(1) .n{background:var(--accent)}
 .steps::before{content:"";position:absolute;top:23px;left:24px;right:24px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
 .step p{color:var(--muted);margin-top:8px}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{display:none}}
@@ -77,21 +76,21 @@ p{margin:0}
 .feat{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
 .feat svg{width:34px;height:34px;color:var(--brand);margin-bottom:14px}
 .feat p{color:var(--muted);margin-top:6px;font-size:16px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat svg{color:#5fb6d9}}
-:root[data-theme=dark] .feat svg{color:#5fb6d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat svg{color:#7aa5ff}}
+:root[data-theme=dark] .feat svg{color:#7aa5ff}
 
 /* privacy */
-.privacy{background:var(--deep);color:#fff}
+.privacy{background:var(--black);color:#fff}
 .privacy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.privacy .lede{color:#cfe5ee}
+.privacy .lede{color:#d4d4d4}
 .flow{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,.7fr));gap:10px;align-items:center;padding:14px 18px;border-radius:14px;background:rgb(255 255 255 / .06);font-size:15px}
-.row.head{background:none;padding-block:0;font-size:13px;color:#a9cddd;font-weight:700}
+.row.head{background:none;padding-block:0;font-size:13px;color:var(--grey);font-weight:700}
 .row b{font-weight:700}
 .yes,.no{display:inline-flex;align-items:center;gap:7px;font-weight:600}
 .no::before,.yes::before{content:"";width:9px;height:9px;border-radius:50%}
 .no::before{background:var(--mint)}.yes::before{background:#ffc36b}
-.note-s{font-size:14px;color:#a9cddd;margin-top:6px}
+.note-s{font-size:14px;color:var(--grey);margin-top:6px}
 @media(max-width:860px){.privacy .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* templates */
@@ -107,10 +106,10 @@ p{margin:0}
 .tabs{display:flex;gap:6px;margin-top:32px;flex-wrap:wrap}
 .tabs button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.code{position:relative;margin-top:14px;background:#0b1a21;color:#d8e8ee;border-radius:16px;padding:22px 24px;overflow-x:auto}
+.code{position:relative;margin-top:14px;background:#0a0a0a;color:#e5e5e5;border-radius:16px;padding:22px 24px;overflow-x:auto}
 .code pre{margin:0;font:14.5px/1.75 var(--mono);white-space:pre}
-.code .c{color:#7d97a3}
-.copy{position:absolute;top:12px;right:12px;font:600 13px var(--font);min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #2a4350;background:#12262f;color:#d8e8ee;cursor:pointer}
+.code .c{color:#8a8a8a}
+.copy{position:absolute;top:12px;right:12px;font:600 13px var(--font);min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #333;background:#1a1a1a;color:#e5e5e5;cursor:pointer}
 
 /* faq */
 details{border-bottom:1px solid var(--line);padding:18px 0}
@@ -121,15 +120,15 @@ details p{color:var(--muted);margin-top:10px;max-width:75ch}
 .faq{max-width:860px}
 
 /* final cta + footer */
-.final{background:var(--accent);color:#fff;text-align:center}
+.final{background:var(--brand);color:#fff;text-align:center}
 .final h2{max-width:20ch;margin:0 auto 24px}
-.final .btn.dark{background:#0f1d24;color:#fff}
+.final .btn.dark{background:var(--black);color:#fff}
 .final .btn.line{border-color:rgb(255 255 255 / .6)}
-footer{background:var(--deep);color:#a9cddd;font-size:15px}
+footer{background:var(--black);color:var(--grey);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding-block:32px}
 footer a{color:#fff;text-decoration:none}
 footer .sp{margin-left:auto}
-.warn{font-size:13px;color:#a9cddd;max-width:80ch;padding-bottom:28px}
+.warn{font-size:13px;color:var(--grey);max-width:80ch;padding-bottom:28px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -139,7 +138,7 @@ footer .sp{margin-left:auto}
   <div class="wrap">
     <a class="logo" href="#top">
       <img src="assets/favicon.svg" width="30" height="30" alt="">
-      Quillbird
+      QuillBird
     </a>
     <nav aria-label="Sections">
       <a href="#how">How it works</a>
@@ -159,13 +158,13 @@ footer .sp{margin-left:auto}
   <section class="hero">
     <svg class="wave-bg" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 150 C100 60 200 240 300 150 S500 40 600 150 800 260 900 150 1100 70 1200 150" fill="none" stroke="#fff" stroke-width="3"/>
-      <path d="M0 180 C120 100 220 260 340 180 S560 80 680 180 880 280 1000 180 1140 120 1200 180" fill="none" stroke="#ff5a4e" stroke-width="3"/>
+      <path d="M0 180 C120 100 220 260 340 180 S560 80 680 180 880 280 1000 180 1140 120 1200 180" fill="none" stroke="#0a0a0a" stroke-width="3"/>
     </svg>
     <div class="wrap">
       <div class="pills">
         <span><i></i>Free and open source</span>
         <span><i></i>Runs on your own machine</span>
-        <span><i></i>No accounts, no tracking</span>
+        <span><i></i>Encrypted, no tracking</span>
       </div>
       <h1>The AI medical scribe you can run yourself.</h1>
       <p class="lede">Record a visit, transcribe it on your own hardware, and get a draft SOAP, H&amp;P, progress or therapy note to review and paste into your EHR.</p>
@@ -177,7 +176,7 @@ footer .sp{margin-left:auto}
         <a class="btn line" href="https://github.com/rhk2yjps2y-dev/quillbird">View the source</a>
       </div>
       <div class="shot">
-        <img src="assets/screenshot.png" width="2880" height="1880" alt="Quillbird showing a visit transcript beside a drafted SOAP note with copy buttons for each section">
+        <img src="assets/screenshot.png" width="2880" height="1880" alt="QuillBird showing a visit transcript beside a drafted SOAP note with copy buttons for each section">
       </div>
     </div>
   </section>
@@ -188,7 +187,7 @@ footer .sp{margin-left:auto}
       <div class="steps">
         <div class="step"><span class="n">1</span><h3>Record or upload</h3><p>Flip the consent switch and press record, or drop in an audio file. A live waveform shows the mic is picking up.</p></div>
         <div class="step"><span class="n">2</span><h3>Transcribe</h3><p>Whisper turns the audio into text on your own computer. The audio is thrown away as soon as it's transcribed.</p></div>
-        <div class="step"><span class="n">3</span><h3>Draft, review, copy</h3><p>Pick a template and Quillbird drafts the note. Edit it, regenerate with your own instructions, and copy all or one section.</p></div>
+        <div class="step"><span class="n">3</span><h3>Draft, review, copy</h3><p>Pick a template and QuillBird drafts the note. Edit it, regenerate with your own instructions, and copy all or one section.</p></div>
       </div>
     </div>
   </section>
@@ -227,7 +226,7 @@ footer .sp{margin-left:auto}
           <a class="more" href="https://github.com/rhk2yjps2y-dev/quillbird/issues/new?template=new_template.yml" style="text-decoration:none"><span class="more">+ Propose one</span></a>
         </div>
       </div>
-      <img src="assets/screenshot-dark.png" width="2880" height="1880" alt="Quillbird in dark mode" loading="lazy">
+      <img src="assets/screenshot-dark.png" width="2880" height="1880" alt="QuillBird in dark mode" loading="lazy">
     </div>
   </section>
 
@@ -264,14 +263,14 @@ footer .sp{margin-left:auto}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><img src="assets/favicon.svg" width="26" height="26" alt="">Quillbird</a>
+    <a class="logo" href="#top"><img src="assets/favicon.svg" width="26" height="26" alt="">QuillBird</a>
     <span>Apache 2.0 licensed</span>
     <a href="https://github.com/rhk2yjps2y-dev/quillbird">GitHub</a>
     <a href="https://github.com/rhk2yjps2y-dev/quillbird/issues">Issues</a>
     <a href="https://github.com/rhk2yjps2y-dev/quillbird/blob/main/SECURITY.md">Security</a>
     <a class="sp" href="https://github.com/rhk2yjps2y-dev/quillbird/blob/main/CHANGELOG.md">Changelog</a>
   </div>
-  <div class="wrap warn">Quillbird drafts documentation and is not a medical device. A licensed clinician must review every note before it enters a medical record. Quillbird is an independent project and is not affiliated with any commercial scribe product.</div>
+  <div class="wrap warn">QuillBird drafts documentation and is not a medical device. A licensed clinician must review every note before it enters a medical record. QuillBird is an independent project and is not affiliated with any commercial scribe product.</div>
 </footer>
 
 <script>
@@ -293,8 +292,8 @@ footer .sp{margin-left:auto}
     ["copy", "Section-by-section copy", "Copy just the Plan or just the Assessment straight into the matching EHR field."],
     ["clock", "Automatic retention", "Visits are purged after 30 days by default. Audio is never stored."],
     ["box", "One-command deploy", "Docker image for Intel and ARM, plus a Compose profile that adds a local Ollama."],
-    ["key", "Optional access token", "Lock the server with a shared token before anyone else on your network can reach it."],
-    ["phone", "Works everywhere", "Light and dark mode, keyboard shortcuts, and a layout that works on phones and tablets."],
+    ["key", "Secure by design", "Individual accounts, two-factor sign-in, auto sign-out, encrypted notes and a tamper-evident audit log."],
+    ["phone", "Your look, everywhere", "Minimal light and dark themes, a color wheel for your accent, and a layout that works on phones."],
   ];
   document.getElementById("feat-grid").innerHTML = feats.map(([i, t, d]) =>
     `<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join("");
@@ -329,8 +328,8 @@ quillbird                      <span class="c"># open http://127.0.0.1:8000</spa
   };
 
   const faq = [
-    ["Is Quillbird really free?", "Yes. It's Apache 2.0 licensed, so you can use it, change it and ship it. The only cost is any cloud AI you choose to turn on, such as Claude, which is billed by that provider."],
-    ["Is it HIPAA compliant?", "Software alone can't be HIPAA compliant; how you deploy it is what counts. Quillbird is designed to make compliance easier: it can run fully offline, never stores audio, auto-deletes old visits and has no telemetry. If you enable a cloud provider, you need a BAA with them."],
+    ["Is QuillBird really free?", "Yes. It's Apache 2.0 licensed, so you can use it, change it and ship it. The only cost is any cloud AI you choose to turn on, such as Claude, which is billed by that provider."],
+    ["Is it HIPAA compliant?", "Software alone can't be HIPAA compliant; how you deploy it is what counts. QuillBird implements the HIPAA Security Rule's technical safeguards: individual accounts, two-factor sign-in, automatic sign-out, AES-256 encryption at rest, HTTPS support and a tamper-evident audit log. It can also run fully offline and never stores audio. You still need a risk analysis, policies and, if you enable a cloud provider, a BAA with them. <a href=\"https://github.com/rhk2yjps2y-dev/quillbird/blob/main/docs/HIPAA.md\">Read the HIPAA guide</a>."],
     ["What hardware do I need?", "Any recent laptop can run the default Whisper model on CPU. In our test, a 40-second clip transcribed in about 6 seconds on a CPU. Larger Whisper models and local LLMs run much faster with a GPU."],
     ["How good are the notes?", "With Claude, notes are strong drafts; with small local models, quality varies by model. Either way, every note is a draft: a clinician must review and edit it before it enters the record."],
     ["Does it integrate with my EHR?", "Today you copy the note, or one section at a time, into your EHR. FHIR export is on the roadmap, and contributions are welcome."],

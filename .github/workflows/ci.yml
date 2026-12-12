@@ -26,6 +26,8 @@ jobs:
       - run: ruff check --output-format=github .
       - run: ruff format --check .
       - run: mypy src
+      - name: Audit dependencies for known vulnerabilities
+        run: pip install pip-audit && pip-audit --skip-editable
 
   test:
     name: Test (Python ${{ matrix.python }})

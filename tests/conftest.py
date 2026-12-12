@@ -44,7 +44,34 @@ def llm() -> FakeGenerator:
     return FakeGenerator()
 
 
+ADMIN = "dr.admin"
+PASSWORD = "violet-harbor-lantern-42"
+
+
+def setup_admin(c: TestClient) -> dict:
+    """Create the first administrator using the one-time setup code; leaves `c` signed in."""
+    code = c.app.state.setup_state["setup_code"]  # type: ignore[attr-defined]
+    r = c.post(
+        "/api/auth/setup", json={"setup_code": code, "username": ADMIN, "password": PASSWORD}
+    )
+    assert r.status_code == 200, r.text
+    return r.json()["user"]
+
+
 @pytest.fixture
-def client(settings, stt, llm):
-    with TestClient(create_app(settings, transcriber=stt, generator=llm)) as c:
+def app(settings, stt, llm):
+    return create_app(settings, transcriber=stt, generator=llm)
+
+
+@pytest.fixture
+def anon(app):
+    """A client for a fresh server with no accounts yet."""
+    with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture
+def client(anon):
+    """A client signed in as the first administrator."""
+    setup_admin(anon)
+    return anon

@@ -1,0 +1,6 @@
+# TLS reverse proxy for QuillBird (docker compose --profile https).
+{$QUILLBIRD_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy quillbird:8000
+	header -Server
+}

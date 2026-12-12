@@ -6,8 +6,30 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- **Security controls for the HIPAA technical safeguards** ([docs/HIPAA.md](docs/HIPAA.md)):
+  individual user accounts with administrator and clinician roles, first-run setup code,
+  scrypt-hashed passwords with strength rules, optional or required TOTP two-factor
+  authentication, account lockout and rate limiting, automatic sign-out after inactivity,
+  server-side sessions in `HttpOnly`/`SameSite=Strict` cookies.
+- AES-256-GCM encryption of transcripts, notes, labels and 2FA secrets at rest; existing data is
+  encrypted automatically on upgrade.
+- Per-user visits, so clinicians only see their own.
+- Tamper-evident, append-only audit log (HMAC hash chain) with a viewer, integrity check and CSV export.
+- Security headers (CSP, HSTS over HTTPS, frame and referrer policies), cross-site request blocking,
+  `no-store` caching, built-in TLS options and a Caddy HTTPS profile for Docker Compose.
+- Settings panel with account, users and audit log tabs.
+- Appearance settings: light/dark/system theme and a color wheel for the accent color.
+- Dependency vulnerability scanning in CI.
+
 ### Changed
-- Renamed the project from Notewell to **Quillbird**: package `quillbird`, command `quillbird`,
+- Cleaner, more minimal interface with a blue, black and white default palette.
+- `/docs` API documentation is off by default (`QUILLBIRD_ENABLE_API_DOCS`).
+
+### Removed
+- `QUILLBIRD_API_TOKEN` shared token, replaced by user accounts.
+
+- Renamed the project from Notewell to **QuillBird**: package `quillbird`, command `quillbird`,
   settings prefix `QUILLBIRD_` (was `NOTEWELL_`), new logo.
 - Redesigned interface with live waveform, drag-and-drop audio and per-section copy.
 

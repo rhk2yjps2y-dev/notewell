@@ -23,7 +23,7 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
   CMD python -c "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8000/api/health'); sys.exit(0)"
 
-LABEL org.opencontainers.image.title="Quillbird" \
+LABEL org.opencontainers.image.title="QuillBird" \
       org.opencontainers.image.description="Open-source, self-hostable AI medical scribe" \
       org.opencontainers.image.licenses="Apache-2.0"
 
