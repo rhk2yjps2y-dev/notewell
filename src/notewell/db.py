@@ -67,11 +67,12 @@ class VisitStore:
     def list(self, limit: int = 100) -> list[dict[str, Any]]:
         with self._conn() as c:
             rows = c.execute(
-                "SELECT id, created_at, updated_at, label, template FROM visits"
+                "SELECT id, created_at, updated_at, label, template,"
+                " (TRIM(note) != '') AS has_note FROM visits"
                 " ORDER BY created_at DESC LIMIT ?",
                 (limit,),
             ).fetchall()
-        return [dict(r) for r in rows]
+        return [{**dict(r), "has_note": bool(r["has_note"])} for r in rows]
 
     def update(self, vid: str, **values: Any) -> dict[str, Any] | None:
         changes = {k: v for k, v in values.items() if k in FIELDS and v is not None}

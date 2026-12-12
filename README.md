@@ -24,11 +24,13 @@ Record a visit → transcribe it → get a draft clinical note you can review, e
 
 ## ✨ Features
 
-- 🎙️ **One-click recording** in the browser, with a consent checkbox, pause and timer. You can also upload an audio file or paste a transcript.
+- 🎙️ **One-click recording** with a live waveform, consent switch, pause and timer. You can also drag in an audio file or paste a transcript.
 - 📝 **Five note templates:** SOAP, H&P, Progress, Therapy (DAP) and a plain-language Patient Summary. You can also add your own.
 - 🔒 **Fully local mode:** [faster-whisper](https://github.com/SYSTRAN/faster-whisper) for speech-to-text and [Ollama](https://ollama.com) for notes. No audio or text leaves your machine.
 - ☁️ **Cloud mode:** [Claude](https://www.anthropic.com/claude) for high-quality notes. It's one environment variable to switch.
-- ✏️ **Review and edit:** edit the note, regenerate it with extra instructions ("make the plan more detailed"), and copy it to the clipboard.
+- ✏️ **Review and edit:** transcript and note side by side, autosave, regenerate with extra instructions, and copy the whole note or one section at a time.
+- ⌨️ **Keyboard shortcuts:** `N` new visit, `R` record or stop, `Ctrl/⌘ + Enter` generate.
+- 🌗 **Light and dark mode**, and it works on phones and tablets.
 - 🗂️ **Visit history** in a local SQLite file, with **automatic retention purging** (30 days by default).
 - 🧱 **No telemetry and no accounts.** You can protect the server with an optional bearer token.
 - 🐳 **Docker image** and Compose file, including an Ollama sidecar profile.
@@ -106,4 +108,4 @@ Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.m
 
 ## 📄 License
 
-[Apache 2.0](LICENSE). Notewell is an independent project and is not affiliated with any commercial scribe product.
+[Apache 2.0](LICENSE). The bundled [Figtree](https://github.com/erikdkennedy/figtree) font is under the SIL Open Font License ([OFL.txt](src/notewell/static/fonts/OFL.txt)). Notewell is an independent project and is not affiliated with any commercial scribe product.

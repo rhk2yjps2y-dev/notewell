@@ -19,6 +19,8 @@ def test_index_served(client):
     r = client.get("/")
     assert r.status_code == 200
     assert "Notewell" in r.text
+    assert client.get("/static/favicon.svg").status_code == 200
+    assert client.get("/static/fonts/figtree-latin.woff2").status_code == 200
 
 
 def test_templates(client):
@@ -31,7 +33,9 @@ def test_visit_crud(client):
     assert v["template"] == "soap"
     assert client.get("/api/visits").json()[0]["id"] == v["id"]
 
+    assert client.get("/api/visits").json()[0]["has_note"] is False
     v2 = client.patch(f"/api/visits/{v['id']}", json={"note": "edited"}).json()
+    assert client.get("/api/visits").json()[0]["has_note"] is True
     assert v2["note"] == "edited"
     assert v2["label"] == "Room 4"
 
