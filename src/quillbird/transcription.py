@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
+import io
 import logging
-import tempfile
 import threading
-from pathlib import Path
 from typing import Any, Protocol
 
 import httpx
@@ -63,18 +62,16 @@ class LocalWhisper:
 
     def transcribe(self, audio: bytes, filename: str) -> str:
         model = self._load()
-        suffix = Path(filename).suffix or ".webm"
-        with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:
-            tmp.write(audio)
-            tmp.flush()
-            try:
-                segments, _info = model.transcribe(tmp.name, vad_filter=True, beam_size=5)
-                return " ".join(s.text.strip() for s in segments).strip()
-            except Exception as e:
-                log.exception("Whisper transcription failed")
-                raise TranscriptionError(
-                    "Could not transcribe this audio. Is it a supported audio format?"
-                ) from e
+        # Decoded from memory: no temporary file with patient audio is written to disk
+        # (and Windows can't reopen an open temporary file by name anyway).
+        try:
+            segments, _info = model.transcribe(io.BytesIO(audio), vad_filter=True, beam_size=5)
+            return " ".join(s.text.strip() for s in segments).strip()
+        except Exception as e:
+            log.exception("Whisper transcription failed")
+            raise TranscriptionError(
+                "Could not transcribe this audio. Is it a supported audio format?"
+            ) from e
 
 
 class OpenAICompatibleSTT:

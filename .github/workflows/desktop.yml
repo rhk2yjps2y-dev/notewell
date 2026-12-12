@@ -1,0 +1,86 @@
+name: Desktop app
+
+# Builds the QuillBird desktop app for macOS (Apple silicon) and Windows, checks that the packaged
+# app starts and transcribes offline, and produces a .dmg and a Windows installer.
+# Runs on version tags (attached to the GitHub release) and on demand from the Actions tab.
+# macOS minutes count 10x and Windows 2x against a private repo's allowance, hence no push trigger.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            name: macOS
+          - os: windows-latest
+            name: Windows
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.name }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[local,desktop]" pyinstaller
+      - name: Bundle the Whisper model and license texts
+        run: |
+          python packaging/fetch_model.py
+          python tools/third_party_notices.py --extra local --extra desktop --out packaging/build/THIRD_PARTY_NOTICES.md --full packaging/build/THIRD_PARTY_LICENSES.txt
+      - name: Build app
+        run: pyinstaller packaging/quillbird.spec --noconfirm
+      - name: Version
+        id: v
+        shell: bash
+        run: echo "version=$(python -c 'import quillbird; print(quillbird.__version__)')" >> "$GITHUB_OUTPUT"
+
+      - name: Test the packaged app (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          dist/QuillBird.app/Contents/MacOS/QuillBird --smoke-test
+          python packaging/test/e2e.py dist/QuillBird.app/Contents/MacOS/QuillBird
+      - name: Test the packaged app (Windows)
+        if: runner.os == 'Windows'
+        run: python packaging/test/e2e.py dist/QuillBird/QuillBird.exe
+
+      - name: Make .dmg
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p dmg && cp -R dist/QuillBird.app dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname QuillBird -srcfolder dmg -ov -format UDZO "dist/QuillBird-${{ steps.v.outputs.version }}-macOS.dmg"
+      - name: Make installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\iscc.exe" /DAppVersion=${{ steps.v.outputs.version }} packaging\windows\QuillBird.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuillBird-${{ matrix.name }}
+          path: |
+            dist/*.dmg
+            dist/*-Setup.exe
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          shopt -s nullglob
+          gh release upload "$GITHUB_REF_NAME" dist/*.dmg dist/*-Setup.exe --clobber

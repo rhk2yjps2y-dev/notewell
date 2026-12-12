@@ -7,11 +7,18 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Changed
+- Local Whisper transcribes from memory; patient audio is no longer written to a temporary file
+  (this also fixes transcription on Windows).
 - **QuillBird is now proprietary software.** Versions after commit 4673c6a are no longer
   licensed under Apache 2.0. See [LICENSE](LICENSE), the draft [EULA](legal/EULA.md) and
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Added
+- **Desktop app for clinic laptops** (macOS and Windows): runs QuillBird privately on
+  `127.0.0.1`, keeps the encryption key in the OS keychain, bundles the Whisper model for offline
+  transcription, and builds a `.dmg` and Windows installer in CI. See [docs/DESKTOP.md](docs/DESKTOP.md).
+- **Settings › AI** for administrators: choose Claude or offline Ollama, store the Claude API key
+  encrypted, and test the connection, without restarting.
 - **Security controls for the HIPAA technical safeguards** ([docs/HIPAA.md](docs/HIPAA.md)):
   individual user accounts with administrator and clinician roles, first-run setup code,
   scrypt-hashed passwords with strength rules, optional or required TOTP two-factor

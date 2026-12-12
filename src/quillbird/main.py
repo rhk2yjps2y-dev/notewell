@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SecretStr
 
 from . import __version__
 from .audit import AuditLog
@@ -33,9 +33,10 @@ from .auth import (
 from .config import Settings, get_settings
 from .crypto import DecryptionError, Keyring, load_master_key
 from .db import Database, SessionStore, UserStore, VisitStore, now_iso
-from .llm import NoteGenerationError, NoteGenerator, make_generator
+from .llm import NoteGenerationError, NoteGenerator
+from .runtime import Providers, SettingsStore
 from .templates import TEMPLATES, build_user_prompt
-from .transcription import Transcriber, TranscriptionError, make_transcriber
+from .transcription import Transcriber, TranscriptionError
 
 log = logging.getLogger("quillbird")
 mimetypes.add_type("application/manifest+json", ".webmanifest")
@@ -106,6 +107,15 @@ class VisitUpdate(BaseModel):
     note: str | None = Field(None, max_length=MAX_TEXT)
 
 
+class AISettingsBody(BaseModel):
+    llm_provider: Literal["anthropic", "ollama"]
+    anthropic_model: str = Field("", max_length=100)
+    # None: keep the stored key. "": remove it.
+    anthropic_api_key: str | None = Field(None, max_length=500)
+    ollama_base_url: str = Field("", max_length=300)
+    ollama_model: str = Field("", max_length=100)
+
+
 class GenerateRequest(BaseModel):
     template: str | None = None
     instructions: str = Field("", max_length=4000)
@@ -131,8 +141,7 @@ def create_app(
         db, settings.session_idle_minutes * 60, settings.session_max_hours * 3600
     )
     audit = AuditLog(db, keys.audit_key)
-    stt = transcriber or make_transcriber(settings)
-    llm = generator or make_generator(settings)
+    providers = Providers(settings, SettingsStore(db, keys.field), transcriber, generator)
     ip_limiter = RateLimiter(limit=20, window_seconds=600)
     password_limiter = RateLimiter(limit=10, window_seconds=600)
     setup_lock = threading.Lock()
@@ -175,6 +184,7 @@ def create_app(
 
     # Exposed for tests and operational tooling.
     app.state.setup_state, app.state.db, app.state.audit = state, db, audit
+    app.state.providers = providers
 
     # ---------- Middleware: CSRF check and security headers ----------
 
@@ -491,8 +501,8 @@ def create_app(
     def config(user: PhiUser) -> dict[str, Any]:
         return {
             "version": __version__,
-            "transcriber": stt.name,
-            "llm": llm.name,
+            "transcriber": providers.stt.name,
+            "llm": providers.llm.name,
             "session_idle_minutes": settings.session_idle_minutes,
             "require_2fa": settings.require_2fa,
         }
@@ -550,7 +560,7 @@ def create_app(
         if not data:
             raise HTTPException(422, "Empty audio upload")
         try:
-            text = stt.transcribe(data, audio.filename or "audio.webm")
+            text = providers.stt.transcribe(data, audio.filename or "audio.webm")
         except TranscriptionError as e:
             audit.record(
                 "visit.transcribe", user=user, target=vid, outcome="failure", ip=ip_of(request)
@@ -560,7 +570,11 @@ def create_app(
             del data  # drop the audio from memory as soon as possible
         transcript = f"{visit['transcript']}\n{text}".strip() if visit["transcript"] else text
         audit.record(
-            "visit.transcribe", user=user, target=vid, ip=ip_of(request), detail=f"via {stt.name}"
+            "visit.transcribe",
+            user=user,
+            target=vid,
+            ip=ip_of(request),
+            detail=f"via {providers.stt.name}",
         )
         return visits.update(vid, user["id"], transcript=transcript) or {}
 
@@ -575,7 +589,7 @@ def create_app(
             raise HTTPException(422, "This visit has no transcript yet")
         prompt = build_user_prompt(TEMPLATES[template_id], visit["transcript"], body.instructions)
         try:
-            note = llm.generate(prompt)
+            note = providers.llm.generate(prompt)
         except NoteGenerationError as e:
             audit.record(
                 "visit.generate", user=user, target=vid, outcome="failure", ip=ip_of(request)
@@ -586,11 +600,51 @@ def create_app(
             user=user,
             target=vid,
             ip=ip_of(request),
-            detail=f"{template_id} via {llm.name}",
+            detail=f"{template_id} via {providers.llm.name}",
         )
         return visits.update(vid, user["id"], note=note, template=template_id) or {}
 
     # ---------- Administration ----------
+
+    @app.get("/api/admin/ai")
+    def admin_get_ai(admin: Admin) -> dict[str, Any]:
+        return providers.public()
+
+    @app.put("/api/admin/ai")
+    def admin_set_ai(body: AISettingsBody, request: Request, admin: Admin) -> dict[str, Any]:
+        url = body.ollama_base_url.strip()
+        if url and not url.startswith(("http://", "https://")):
+            raise HTTPException(422, "The Ollama address must start with http:// or https://")
+        values: dict[str, Any] = {
+            "llm_provider": body.llm_provider,
+            "anthropic_model": body.anthropic_model.strip() or None,
+            "ollama_base_url": url or None,
+            "ollama_model": body.ollama_model.strip() or None,
+        }
+        changed = ["provider"]
+        if body.anthropic_api_key is not None:
+            key = body.anthropic_api_key.strip()
+            values["anthropic_api_key"] = SecretStr(key) if key else None
+            changed.append("api_key_set" if key else "api_key_removed")
+        providers.store.save(values)
+        providers.reload()
+        audit.record(
+            "settings.ai",
+            user=admin,
+            ip=ip_of(request),
+            detail=f"{body.llm_provider}; " + ",".join(changed),
+        )
+        return providers.public()
+
+    @app.post("/api/admin/ai/test")
+    def admin_test_ai(admin: Admin) -> dict[str, str]:
+        check = getattr(providers.llm, "check", None)
+        if check is None:
+            return {"message": f"Using {providers.llm.name}."}
+        try:
+            return {"message": check()}
+        except NoteGenerationError as e:
+            raise HTTPException(502, str(e)) from e
 
     @app.get("/api/admin/users")
     def admin_list_users(admin: Admin) -> list[dict[str, Any]]:

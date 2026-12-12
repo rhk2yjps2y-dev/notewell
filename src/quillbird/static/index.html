@@ -131,6 +131,7 @@
   <nav class="tabs" role="tablist" aria-label="Settings sections">
     <button role="tab" data-tab="account" aria-selected="true">Account</button>
     <button role="tab" data-tab="appearance" aria-selected="false">Appearance</button>
+    <button role="tab" data-tab="ai" aria-selected="false" class="admin-only">AI</button>
     <button role="tab" data-tab="users" aria-selected="false" class="admin-only">Users</button>
     <button role="tab" data-tab="audit" aria-selected="false" class="admin-only">Audit log</button>
   </nav>
@@ -183,6 +184,42 @@
       </div>
     </div>
     <p class="muted small">Saved in this browser only.</p>
+  </section>
+
+  <section class="tab" id="tab-ai" role="tabpanel" hidden>
+    <form id="ai-form" class="stack" novalidate>
+      <h3>Note writing</h3>
+      <div class="seg" id="ai-provider" role="radiogroup" aria-label="Note writer">
+        <button type="button" role="radio" data-p="anthropic">Claude</button>
+        <button type="button" role="radio" data-p="ollama">Offline (Ollama)</button>
+      </div>
+      <div class="stack" id="ai-anthropic">
+        <p class="muted small">Best notes. Transcripts are sent to Anthropic to write each note, so your practice needs a Business Associate Agreement with Anthropic before using real patient data.</p>
+        <label class="field">API key
+          <input name="anthropic_api_key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+        </label>
+        <p class="muted small" id="ai-key-status"></p>
+        <label class="field">Model
+          <input name="anthropic_model" spellcheck="false" placeholder="claude-opus-5-5">
+        </label>
+      </div>
+      <div class="stack" id="ai-ollama" hidden>
+        <p class="muted small">Nothing leaves this computer. Install the free <a class="link" href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> app, then download a model, e.g. <code>ollama pull llama3.1</code>. Note quality depends on the model.</p>
+        <label class="field">Ollama address
+          <input name="ollama_base_url" spellcheck="false" placeholder="http://localhost:11434">
+        </label>
+        <label class="field">Model
+          <input name="ollama_model" spellcheck="false" placeholder="llama3.1">
+        </label>
+      </div>
+      <div class="row-end">
+        <span class="form-msg" role="status"></span>
+        <button type="button" class="btn ghost" id="ai-test">Test connection</button>
+        <button class="btn primary">Save</button>
+      </div>
+      <h3>Transcription</h3>
+      <p class="muted small" id="ai-stt"></p>
+    </form>
   </section>
 
   <section class="tab" id="tab-users" role="tabpanel" hidden>

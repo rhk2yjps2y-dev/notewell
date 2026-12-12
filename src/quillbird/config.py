@@ -54,6 +54,9 @@ class Settings(BaseSettings):
 
     # Note generation
     llm_provider: Literal["anthropic", "ollama"] = "anthropic"
+    # Optional; otherwise ANTHROPIC_API_KEY or an `ant auth login` profile is used.
+    # Administrators can also set it in the app (Settings > AI), where it is stored encrypted.
+    anthropic_api_key: SecretStr | None = None
     anthropic_model: str = "claude-opus-5-5"
     anthropic_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
     ollama_base_url: str = "http://localhost:11434"

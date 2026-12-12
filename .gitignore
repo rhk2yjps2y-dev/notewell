@@ -27,3 +27,4 @@ data/
 .vscode/
 .idea/
 .DS_Store
+packaging/build/

@@ -42,10 +42,13 @@ local = [
   "faster-whisper>=1.0",
   "av<19",  # av 19 removed an argument faster-whisper 1.2 still passes to av.open()
 ]
+# Desktop app (stores the encryption key in the macOS Keychain / Windows Credential Manager).
+desktop = ["keyring>=25"]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11"]
 
 [project.scripts]
 quillbird = "quillbird.__main__:main"
+quillbird-desktop = "quillbird.desktop:main"
 
 [project.urls]
 Homepage = "https://quillbird.github.io"

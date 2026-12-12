@@ -99,7 +99,7 @@
       setup: `${logo}<h1>Welcome to QuillBird</h1>
         <p class="lead">Create the first administrator account.</p>${notice}
         ${field("Setup code", "setup_code", "text", 'autocomplete="off" placeholder="XXXX-XXXX-XXXX" spellcheck="false"')}
-        <p class="muted small">It is printed in the server log, where QuillBird was started.</p>
+        <p class="muted small">It's shown in the QuillBird window (desktop app) or printed in the server log.</p>
         ${field("Username", "username", "text", 'autocomplete="username" autocapitalize="none" spellcheck="false"')}
         ${field("Password", "password", "password", 'autocomplete="new-password"')}
         ${field("Confirm password", "password2", "password", 'autocomplete="new-password"')}
@@ -478,6 +478,68 @@
     for (const p of document.querySelectorAll(".tab")) p.hidden = p.id !== `tab-${name}`;
     if (name === "users") loadUsers();
     if (name === "audit") loadAudit();
+    if (name === "ai") loadAI();
+  }
+
+  // AI providers (administrators only)
+  function setProvider(p) {
+    const form = $("ai-form");
+    form.dataset.provider = p;
+    for (const b of $("ai-provider").querySelectorAll("[data-p]")) b.setAttribute("aria-checked", String(b.dataset.p === p));
+    $("ai-anthropic").hidden = p !== "anthropic";
+    $("ai-ollama").hidden = p !== "ollama";
+  }
+
+  function renderAI(cfg) {
+    const form = $("ai-form");
+    setProvider(cfg.llm_provider);
+    form.anthropic_api_key.value = "";
+    form.anthropic_api_key.placeholder = cfg.anthropic_key_set ? `Saved key ${cfg.anthropic_key_hint}`.trim() : "sk-ant-…";
+    $("ai-key-status").innerHTML = cfg.anthropic_key_set
+      ? `A key is saved (encrypted). Leave the box empty to keep it, or <button type="button" class="link" id="ai-key-remove">remove it</button>.`
+      : "Create a key at console.anthropic.com. It's stored encrypted on this computer.";
+    $("ai-key-remove")?.addEventListener("click", () => saveAI(null, true));
+    form.anthropic_model.value = cfg.anthropic_model;
+    form.ollama_base_url.value = cfg.ollama_base_url;
+    form.ollama_model.value = cfg.ollama_model;
+    $("ai-stt").textContent = cfg.transcriber === "whisper-local"
+      ? `Whisper (${cfg.whisper_model}) on this computer. Audio never leaves it and is deleted after transcription.`
+      : `Using ${cfg.transcriber}.`;
+  }
+
+  async function loadAI() {
+    const r = await call("/api/admin/ai");
+    if (!r.ok) return toast(r.error, true);
+    renderAI(r.body);
+  }
+
+  async function saveAI(e, removeKey = false) {
+    e?.preventDefault();
+    const form = $("ai-form"), msg = form.querySelector(".form-msg");
+    msg.className = "form-msg"; msg.textContent = "";
+    const json = {
+      llm_provider: form.dataset.provider,
+      anthropic_model: form.anthropic_model.value,
+      ollama_base_url: form.ollama_base_url.value,
+      ollama_model: form.ollama_model.value,
+    };
+    if (removeKey) json.anthropic_api_key = "";
+    else if (form.anthropic_api_key.value.trim()) json.anthropic_api_key = form.anthropic_api_key.value.trim();
+    const r = await call("/api/admin/ai", { method: "PUT", json });
+    if (!r.ok) { msg.className = "form-msg err"; msg.textContent = r.error; return false; }
+    renderAI(r.body);
+    state.config.llm = r.body.llm_provider;
+    msg.textContent = removeKey ? "Key removed." : "Saved.";
+    return true;
+  }
+
+  async function testAI() {
+    const form = $("ai-form"), msg = form.querySelector(".form-msg");
+    if (!(await saveAI())) return;
+    msg.className = "form-msg"; msg.textContent = "Testing…";
+    const r = await call("/api/admin/ai/test", { method: "POST" });
+    msg.className = r.ok ? "form-msg" : "form-msg err";
+    msg.textContent = r.ok ? r.body.message : r.error;
   }
 
   function renderAccount() {
@@ -761,6 +823,9 @@
     $("close-settings").onclick = () => $("settings").close();
     $("settings").addEventListener("click", (e) => { if (e.target === $("settings")) $("settings").close(); });
     document.querySelector(".tabs").onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) selectTab(b.dataset.tab); };
+    $("ai-provider").onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) setProvider(b.dataset.p); };
+    $("ai-form").onsubmit = saveAI;
+    $("ai-test").onclick = testAI;
     $("sign-out").onclick = async () => { await flushSave(); signOut(); };
     $("pw-form").onsubmit = changePassword;
     $("add-user").onsubmit = addUser;

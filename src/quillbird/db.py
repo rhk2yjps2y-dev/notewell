@@ -77,7 +77,15 @@ CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit_log
     BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
 """
 
-MIGRATIONS = [SCHEMA_V1, SCHEMA_V2]
+# Administrator-editable settings (AI providers). Secrets in here are encrypted.
+SCHEMA_V3 = """
+CREATE TABLE app_settings (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+"""
+
+MIGRATIONS = [SCHEMA_V1, SCHEMA_V2, SCHEMA_V3]
 VISIT_FIELDS = ("label", "template", "transcript", "note")
 ENCRYPTED_VISIT_FIELDS = ("label", "transcript", "note")
 

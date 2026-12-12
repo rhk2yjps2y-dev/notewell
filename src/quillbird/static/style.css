@@ -276,3 +276,9 @@ select { appearance: none; padding-right: 32px; cursor: pointer; background: var
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Settings > AI */
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.field input { font-weight: 400; }
+button.link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+#tab-ai code { font: 600 12px var(--mono); background: var(--sunk); padding: 1px 5px; border-radius: 5px; }
