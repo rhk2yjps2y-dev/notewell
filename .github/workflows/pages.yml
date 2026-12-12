@@ -1,11 +1,12 @@
-name: Website
+name: Website redirect
 
-# Builds site/ and publishes it to the gh-pages branch, which GitHub Pages serves at
-# https://<owner>.github.io/quillbird/. No Pages settings changes are needed.
+# The website now lives at https://quillbird.github.io (repo quillbird/quillbird.github.io, which
+# syncs from site/ in this repo daily). This publishes a small redirect to the gh-pages branch so the
+# old address, https://<owner>.github.io/quillbird/, keeps working.
 on:
   push:
     branches: [main]
-    paths: ["site/**", "docs/*.png", "src/quillbird/static/fonts/**", "src/quillbird/static/favicon.svg", ".github/workflows/pages.yml"]
+    paths: [".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -19,13 +20,26 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Assemble site
+      - name: Build redirect page
         run: |
-          mkdir -p _site/assets
-          cp site/index.html _site/
-          cp docs/screenshot.png docs/screenshot-dark.png _site/assets/
-          cp src/quillbird/static/fonts/figtree-latin.woff2 src/quillbird/static/favicon.svg _site/assets/
+          mkdir -p _site
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>QuillBird has moved</title>
+            <link rel="canonical" href="https://quillbird.github.io/">
+            <meta http-equiv="refresh" content="0; url=https://quillbird.github.io/">
+            <meta name="robots" content="noindex">
+            <script>location.replace("https://quillbird.github.io/" + location.hash);</script>
+          </head>
+          <body>
+            <p>QuillBird has moved to <a href="https://quillbird.github.io/">quillbird.github.io</a>.</p>
+          </body>
+          </html>
+          HTML
+          cp _site/index.html _site/404.html
           touch _site/.nojekyll
       - name: Publish to gh-pages
         working-directory: _site
@@ -34,5 +48,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Deploy website from ${GITHUB_SHA::7}"
+          git commit -q -m "Redirect to https://quillbird.github.io"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

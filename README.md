@@ -5,7 +5,7 @@
 **The open-source, self-hostable AI medical scribe.**
 Record a visit → transcribe it → get a draft clinical note you can review, edit and paste into your EHR.
 
-**[Website](https://rhk2yjps2y-dev.github.io/quillbird/)** · **[Install](#-quick-start)** · **[Contribute](CONTRIBUTING.md)**
+**[Website](https://quillbird.github.io/)** · **[Install](#-quick-start)** · **[Contribute](CONTRIBUTING.md)**
 
 [![CI](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/ci.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/codeql.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/codeql.yml)
