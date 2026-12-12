@@ -32,7 +32,7 @@ final class Recorder: NSObject {
             throw BackendError.message("Microphone access is off for QuillBird. Turn it on in Settings › QuillBird.")
         }
         let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.playAndRecord, mode: .spokenAudio, options: [.defaultToSpeaker, .allowBluetooth])
+        try session.setCategory(.playAndRecord, mode: .spokenAudio, options: [.defaultToSpeaker])
         try session.setActive(true)
 
         try FileManager.default.createDirectory(at: Self.recordingsDir, withIntermediateDirectories: true,

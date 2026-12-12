@@ -87,7 +87,7 @@ final class ServerBackend: VisitBackend {
     func logout() async {
         _ = try? await raw("POST", "/api/auth/logout")
         session.configuration.httpCookieStorage?.removeCookies(since: .distantPast)
-        session.reset {}
+        await session.reset()
     }
 
     // MARK: VisitBackend

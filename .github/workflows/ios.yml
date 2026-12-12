@@ -12,6 +12,10 @@ on:
         description: "Also archive and upload to TestFlight (needs the App Store Connect secrets)"
         type: boolean
         default: false
+      screenshots:
+        description: "Print simulator screenshots into the log (for checking the UI)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -48,6 +52,58 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             | tee build.log | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
+      - name: Screenshots
+        run: |
+          set -euo pipefail
+          APP=build/Build/Products/Debug-iphonesimulator/QuillBird.app
+          BID=io.github.quillbird.app
+          mkdir -p shots
+          shoot() { # device-name prefix
+            local UDID
+            UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          for rt in sorted(d, reverse=True):
+              for x in d[rt]:
+                  if x['name'].startswith('$1'):
+                      print(x['udid']); sys.exit()")
+            if [ -z "$UDID" ]; then echo "No simulator named $1*"; xcrun simctl list devices available; return 0; fi
+            echo "Using $1 ($UDID)"
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+            xcrun simctl install "$UDID" "$APP"
+            xcrun simctl launch "$UDID" "$BID"; sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$2-welcome.png"
+            xcrun simctl terminate "$UDID" "$BID" || true
+            xcrun simctl launch "$UDID" "$BID" -uiDemo; sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$2-list.png"
+            xcrun simctl terminate "$UDID" "$BID" || true
+            xcrun simctl launch "$UDID" "$BID" -uiDemo -openFirst; sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$2-visit.png"
+            xcrun simctl ui "$UDID" appearance dark
+            sleep 2
+            xcrun simctl io "$UDID" screenshot "shots/$2-visit-dark.png"
+            xcrun simctl shutdown "$UDID" || true
+          }
+          shoot "iPhone 17 Pro" iphone
+          shoot "iPad Pro 13" ipad
+          ls -la shots
+      - name: Print screenshots
+        if: github.event_name == 'workflow_dispatch' && inputs.screenshots
+        run: |
+          for f in shots/*.png; do
+            sips -Z 1000 "$f" --out "$f.small.png" >/dev/null
+            echo "=====BEGIN $(basename "$f")====="
+            base64 -i "$f.small.png" | tr -d '\n'
+            echo
+            echo "=====END====="
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: apps/ios/shots/*.png
+          retention-days: 7
 
   testflight:
     name: Upload to TestFlight

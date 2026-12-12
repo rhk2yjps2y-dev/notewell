@@ -31,6 +31,10 @@ final class AppModel {
         username = defaults.string(forKey: Key.username) ?? ""
         defaults.register(defaults: [Pref.requireUnlock: true, Pref.retentionDays: 30, Pref.theme: "system"])
         Recorder.cleanUp()
+        #if DEBUG
+        DemoData.applyLaunchArguments()
+        mode = AppMode(rawValue: defaults.string(forKey: Key.mode) ?? "") ?? .none
+        #endif
         if mode == .onDevice {
             backend = OnDeviceBackend()
             isLocked = requireUnlock
@@ -116,6 +120,9 @@ final class AppModel {
         defer { isLoading = false }
         do {
             visits = try await backend.listVisits()
+            #if DEBUG
+            if DemoData.openFirst, selection == nil { selection = visits.first?.id }
+            #endif
             if let t = try? await backend.templates(), !t.isEmpty { templates = t }
             if let selection, !visits.contains(where: { $0.id == selection }) { self.selection = nil }
         } catch {
