@@ -14,6 +14,7 @@ from typing import Any
 
 from .auth import new_token, token_hash
 from .crypto import FieldCipher, is_encrypted
+from .templates import DEFAULT_TEMPLATE
 
 SCHEMA_V1 = """
 CREATE TABLE IF NOT EXISTS visits (
@@ -157,7 +158,7 @@ class VisitStore:
     def create(self, owner_id: int, **values: Any) -> dict[str, Any]:
         vid, now = uuid.uuid4().hex, now_iso()
         data = {k: values.get(k) or "" for k in VISIT_FIELDS}
-        data["template"] = data["template"] or "soap"
+        data["template"] = data["template"] or DEFAULT_TEMPLATE
         for f in ENCRYPTED_VISIT_FIELDS:
             data[f] = self.cipher.encrypt(data[f], self._aad(vid, f))
         with self.db.conn() as c:

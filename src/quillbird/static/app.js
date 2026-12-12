@@ -233,7 +233,8 @@
 
   async function newVisit() {
     if (isRecording()) return toast("Stop the recording first.", true);
-    const template = localStorage.getItem("quillbird-template") || "soap";
+    const saved = localStorage.getItem("quillbird-template");
+    const template = state.templates?.some((t) => t.id === saved) ? saved : "pt-daily";
     const v = await api("/api/visits", { method: "POST", json: { template } });
     await refreshList();
     await openVisit(v.id);
@@ -880,7 +881,12 @@
     try {
       state.config = await api("/api/config");
       const templates = await api("/api/templates");
-      $("template").innerHTML = templates.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+      state.templates = templates;
+      const opts = (list) => list.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+      const pt = templates.filter((t) => t.id.startsWith("pt-") || t.id === "patient-summary");
+      const other = templates.filter((t) => !pt.includes(t));
+      $("template").innerHTML = `<optgroup label="Physical therapy">${opts(pt)}</optgroup>` +
+        (other.length ? `<optgroup label="General medical">${opts(other)}</optgroup>` : "");
       await refreshList();
     } catch (e) {
       if (e.message !== "Signed out") toast(e.message, true);

@@ -103,11 +103,11 @@ final class ServerBackend: VisitBackend {
         let hasNote: Bool?
 
         var visit: Visit {
-            Visit(id: id, label: label ?? "", template: template ?? "soap", transcript: transcript ?? "",
+            Visit(id: id, label: label ?? "", template: template ?? NoteTemplates.defaultID, transcript: transcript ?? "",
                   note: note ?? "", createdAt: createdAt, updatedAt: updatedAt ?? createdAt)
         }
         var summary: VisitSummary {
-            VisitSummary(id: id, label: label ?? "", template: template ?? "soap", createdAt: createdAt,
+            VisitSummary(id: id, label: label ?? "", template: template ?? NoteTemplates.defaultID, createdAt: createdAt,
                          hasNote: hasNote ?? !(note ?? "").isBlank)
         }
     }

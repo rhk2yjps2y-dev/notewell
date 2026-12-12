@@ -2,8 +2,8 @@
 
 # 🩺 QuillBird
 
-**The private AI medical scribe that runs on your clinic's own computers.**
-Record a visit → transcribe it → get a draft clinical note you can review, edit and paste into your EHR.
+**The private AI scribe for physical therapy clinics, running on the clinic's own computers.**
+Record a session → transcribe it → get a draft PT note you can review, edit and paste into your EHR.
 
 **[Website](https://quillbird.github.io/)** · **[Desktop app](docs/DESKTOP.md)** · **[Development](docs/DEVELOPMENT.md)**
 
@@ -32,7 +32,8 @@ Record a visit → transcribe it → get a draft clinical note you can review, e
 ## ✨ Features
 
 - 🎙️ **One-click recording** with a live waveform, consent switch, pause and timer. You can also drag in an audio file or paste a transcript.
-- 📝 **Five note templates:** SOAP, H&P, Progress, Therapy (DAP) and a plain-language Patient Summary. You can also add your own.
+- 📝 **PT note templates:** daily note, initial evaluation, progress report / re-eval, discharge summary and a plain-language home exercise summary for the patient. General SOAP, H&P, progress and DAP templates are included too.
+- ⏱️ **Billing-ready, not billing-guessing:** each intervention is listed with the minutes spoken in the session. QuillBird never assigns CPT codes or units; the therapist does.
 - 🔒 **Fully local mode:** [faster-whisper](https://github.com/SYSTRAN/faster-whisper) for speech-to-text and [Ollama](https://ollama.com) for notes. No audio or text leaves your machine.
 - ☁️ **Cloud mode:** [Claude](https://www.anthropic.com/claude) for high-quality notes. It's one environment variable to switch.
 - ✏️ **Review and edit:** transcript and note side by side, autosave, regenerate with extra instructions, and copy the whole note or one section at a time.

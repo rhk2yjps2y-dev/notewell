@@ -29,12 +29,22 @@ def test_config(client):
 
 def test_templates(client):
     ids = {t["id"] for t in client.get("/api/templates").json()}
-    assert {"soap", "hp", "progress", "therapy", "patient-summary"} <= ids
+    assert {"pt-daily", "pt-eval", "pt-progress", "pt-discharge", "patient-summary"} <= ids
+    assert {"soap", "hp", "progress", "therapy"} <= ids
+
+
+def test_pt_templates_never_assign_billing_codes():
+    from quillbird.templates import DEFAULT_TEMPLATE, TEMPLATES
+
+    assert DEFAULT_TEMPLATE == "pt-daily"
+    for tid in ("pt-daily", "pt-eval"):
+        text = TEMPLATES[tid].instructions
+        assert "minutes" in text and "Do not assign CPT codes" in text
 
 
 def test_visit_crud(client):
     v = client.post("/api/visits", json={"label": "Room 4"}).json()
-    assert v["template"] == "soap"
+    assert v["template"] == "pt-daily"
     assert client.get("/api/visits").json()[0]["id"] == v["id"]
 
     assert client.get("/api/visits").json()[0]["has_note"] is False

@@ -35,7 +35,7 @@ from .crypto import DecryptionError, Keyring, load_master_key
 from .db import Database, SessionStore, UserStore, VisitStore, now_iso
 from .llm import NoteGenerationError, NoteGenerator
 from .runtime import Providers, SettingsStore
-from .templates import TEMPLATES, build_user_prompt
+from .templates import DEFAULT_TEMPLATE, TEMPLATES, build_user_prompt
 from .transcription import Transcriber, TranscriptionError
 
 log = logging.getLogger("quillbird")
@@ -96,7 +96,7 @@ class UserUpdateBody(BaseModel):
 
 class VisitCreate(BaseModel):
     label: str = Field("", max_length=200)
-    template: str = "soap"
+    template: str = DEFAULT_TEMPLATE
     transcript: str = Field("", max_length=MAX_TEXT)
 
 

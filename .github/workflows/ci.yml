@@ -26,6 +26,8 @@ jobs:
       - run: ruff check --output-format=github .
       - run: ruff format --check .
       - run: mypy src
+      - name: iOS note templates match the server's
+        run: python tools/sync_ios_templates.py --check
       - name: Audit dependencies for known vulnerabilities
         run: pip install pip-audit && pip-audit --skip-editable
 

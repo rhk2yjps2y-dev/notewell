@@ -132,7 +132,7 @@ final class AppModel {
 
     func newVisit() async {
         guard let backend else { return }
-        let template = defaults.string(forKey: Pref.lastTemplate) ?? "soap"
+        let template = defaults.string(forKey: Pref.lastTemplate) ?? NoteTemplates.defaultID
         do {
             let visit = try await backend.createVisit(template: template)
             visits.insert(visit.summary, at: 0)
