@@ -88,7 +88,6 @@ struct SettingsView: View {
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–")
                     Link("Website", destination: Brand.website)
-                    Link("Source code", destination: Brand.source)
                     Text("QuillBird drafts notes for a licensed clinician to review. It is not a medical device and does not provide medical advice.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)

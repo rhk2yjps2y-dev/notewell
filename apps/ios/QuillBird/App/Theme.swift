@@ -8,7 +8,6 @@ enum Brand {
         ("Green", "#15803D"), ("Amber", "#B45309"), ("Rose", "#BE123C"), ("Graphite", "#3F3F46"),
     ]
     static let website = URL(string: "https://quillbird.github.io")!
-    static let source = URL(string: "https://github.com/rhk2yjps2y-dev/quillbird")!
 }
 
 enum Pref {

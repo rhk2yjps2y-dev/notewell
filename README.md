@@ -2,17 +2,14 @@
 
 # 🩺 QuillBird
 
-**The open-source, self-hostable AI medical scribe.**
+**The private AI medical scribe that runs on your clinic's own computers.**
 Record a visit → transcribe it → get a draft clinical note you can review, edit and paste into your EHR.
 
-**[Website](https://quillbird.github.io/)** · **[Install](#-quick-start)** · **[Contribute](CONTRIBUTING.md)**
+**[Website](https://quillbird.github.io/)** · **[Desktop app](docs/DESKTOP.md)** · **[Development](docs/DEVELOPMENT.md)**
 
 [![CI](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/ci.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/codeql.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/codeql.yml)
-[![Docker](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/docker.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/pkgs/container/quillbird)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-black.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 </div>
 
@@ -117,13 +114,12 @@ The backend is a small [FastAPI](https://fastapi.tiangolo.com) app in [`src/quil
 - [ ] Custom templates editable from the UI
 - [ ] Multi-language visits
 - [ ] FHIR `DocumentReference` export
-- [ ] Desktop app packaging
+- [x] Desktop app for clinic laptops (macOS and Windows)
+- [ ] License keys and seat management
 
-Have an idea? [Open a feature request](https://github.com/rhk2yjps2y-dev/quillbird/issues/new/choose).
+## 🧑‍💻 Development
 
-## 🤝 Contributing
-
-Contributions are very welcome, and new note templates are a great first PR. Read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) to get started. **Never include real patient data in issues, PRs or test fixtures.**
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). **Never include real patient data in issues, commits or test fixtures.**
 
 ## 🔐 Security
 
@@ -131,4 +127,4 @@ Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.m
 
 ## 📄 License
 
-[Apache 2.0](LICENSE). The bundled [Figtree](https://github.com/erikdkennedy/figtree) font is under the SIL Open Font License ([OFL.txt](src/quillbird/static/fonts/OFL.txt)). QuillBird is an independent project and is not affiliated with any commercial scribe product.
+Proprietary. Copyright © 2026 QuillBird. All rights reserved. See [LICENSE](LICENSE); customers use QuillBird under the [End User License Agreement](legal/EULA.md). Bundled open-source components keep their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). QuillBird is an independent product and is not affiliated with any other scribe product.

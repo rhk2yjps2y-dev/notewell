@@ -5,14 +5,17 @@ build-backend = "hatchling.build"
 [project]
 name = "quillbird"
 version = "0.1.0"
-description = "Open-source, self-hostable AI medical scribe: record a visit, transcribe it, and draft a structured clinical note."
+description = "Private AI medical scribe that runs on your own computers: record a visit, transcribe it, and draft a structured clinical note."
 readme = "README.md"
-license = "Apache-2.0"
-license-files = ["LICENSE"]
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 requires-python = ">=3.11"
-authors = [{ name = "QuillBird contributors" }]
+authors = [{ name = "QuillBird" }]
 keywords = ["medical-scribe", "clinical-notes", "soap-note", "whisper", "llm", "healthcare", "self-hosted"]
+# Never upload to PyPI: this classifier makes PyPI reject the upload.
+
 classifiers = [
+  "Private :: Do Not Upload",
   "Development Status :: 3 - Alpha",
   "Framework :: FastAPI",
   "Intended Audience :: Healthcare Industry",
@@ -47,8 +50,6 @@ quillbird = "quillbird.__main__:main"
 [project.urls]
 Homepage = "https://quillbird.github.io"
 Source = "https://github.com/rhk2yjps2y-dev/quillbird"
-Issues = "https://github.com/rhk2yjps2y-dev/quillbird/issues"
-Changelog = "https://github.com/rhk2yjps2y-dev/quillbird/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/quillbird"]

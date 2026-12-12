@@ -35,11 +35,8 @@ struct OnboardingView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 
-                HStack(spacing: 18) {
-                    Link("Website", destination: Brand.website)
-                    Link("Source code", destination: Brand.source)
-                }
-                .font(.footnote)
+                Link("Website", destination: Brand.website)
+                    .font(.footnote)
             }
             .padding(24)
             .frame(maxWidth: 560, alignment: .leading)

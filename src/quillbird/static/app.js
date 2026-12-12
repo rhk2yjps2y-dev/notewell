@@ -484,7 +484,7 @@
     const me = state.me, cfg = state.config;
     $("acct-name").textContent = me.username;
     $("acct-role").textContent = (me.role === "admin" ? "Administrator" : "Clinician") + ` · Last sign-in ${fmtStamp(me.last_login_at)}`;
-    $("about").innerHTML = `QuillBird v${esc(cfg.version)} · Speech: ${esc(cfg.transcriber)} · Notes: ${esc(cfg.llm)} · Signs out after ${esc(cfg.session_idle_minutes)} min idle · <a href="https://github.com/rhk2yjps2y-dev/quillbird" target="_blank" rel="noopener">Source</a>`;
+    $("about").innerHTML = `QuillBird v${esc(cfg.version)} · Speech: ${esc(cfg.transcriber)} · Notes: ${esc(cfg.llm)} · Signs out after ${esc(cfg.session_idle_minutes)} min idle · <a href="https://quillbird.github.io" target="_blank" rel="noopener">Website</a>`;
     renderTfa();
   }
 

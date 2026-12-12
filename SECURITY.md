@@ -4,15 +4,15 @@ QuillBird handles some of the most sensitive data there is, so we take security 
 
 ## Reporting a vulnerability
 
-**Please do not open a public issue.** Report vulnerabilities privately through
-[GitHub Security Advisories](https://github.com/rhk2yjps2y-dev/quillbird/security/advisories/new).
+Report vulnerabilities privately to the QuillBird security contact listed in your license
+agreement. Please don't post details publicly.
 
 Please include:
 - a description of the issue and its impact
 - steps to reproduce, or a proof of concept (no real patient data)
 - the affected version or commit
 
-We aim to acknowledge reports within **3 business days** and to share a fix timeline within **10 business days**. We're happy to credit you in the advisory.
+We aim to acknowledge reports within **3 business days** and to share a fix timeline within **10 business days**. 
 
 ## Supported versions
 

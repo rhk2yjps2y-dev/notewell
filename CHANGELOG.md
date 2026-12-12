@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **QuillBird is now proprietary software.** Versions after commit 4673c6a are no longer
+  licensed under Apache 2.0. See [LICENSE](LICENSE), the draft [EULA](legal/EULA.md) and
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ### Added
 - **Security controls for the HIPAA technical safeguards** ([docs/HIPAA.md](docs/HIPAA.md)):
   individual user accounts with administrator and clinician roles, first-run setup code,
