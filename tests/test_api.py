@@ -102,3 +102,15 @@ def test_retention_purge(tmp_path):
     assert store.purge_older_than(30) == 1
     assert [v["label"] for v in store.list(uid)] == ["new"]
     assert store.purge_older_than(0) == 0
+
+
+def test_installable_web_app(anon):
+    r = anon.get("/static/manifest.webmanifest")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("application/manifest+json")
+    m = r.json()
+    assert m["display"] == "standalone" and m["start_url"] == "/"
+    for icon in m["icons"]:
+        assert anon.get(icon["src"]).status_code == 200
+    html = anon.get("/").text
+    assert 'rel="manifest"' in html and 'rel="apple-touch-icon"' in html

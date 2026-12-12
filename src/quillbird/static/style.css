@@ -97,6 +97,10 @@ select { appearance: none; padding-right: 32px; cursor: pointer; background: var
 .me-name { font-weight: 600; font-size: 14px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .main { overflow-y: auto; }
+/* Installed on a phone's Home Screen: keep clear of the notch and home indicator. */
+.side { padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); padding-left: max(12px, env(safe-area-inset-left)); }
+.main { padding-bottom: env(safe-area-inset-bottom); padding-right: env(safe-area-inset-right); }
+.auth { padding-top: max(32px, env(safe-area-inset-top)); }
 .menu-btn { display: none; }
 
 /* ---------- Empty state ---------- */
@@ -255,7 +259,7 @@ select { appearance: none; padding-right: 32px; cursor: pointer; background: var
   .app { grid-template-columns: minmax(0, 1fr); }
   .side { position: fixed; inset: 0 auto 0 0; width: min(290px, 86vw); z-index: 30; transform: translateX(-100%); transition: transform .2s; box-shadow: 0 0 40px rgb(0 0 0 / .25); }
   .side.open { transform: none; }
-  .menu-btn { display: grid; place-items: center; position: sticky; top: 10px; left: 10px; margin: 10px 0 -52px 10px; width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); z-index: 5; cursor: pointer; }
+  .menu-btn { display: grid; place-items: center; position: sticky; top: max(10px, env(safe-area-inset-top)); left: 10px; margin: 10px 0 -52px 10px; width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); z-index: 5; cursor: pointer; }
   .menu-btn svg { width: 20px; height: 20px; }
   .editor { padding: 62px 16px 24px; }
   .top { flex-wrap: wrap; }

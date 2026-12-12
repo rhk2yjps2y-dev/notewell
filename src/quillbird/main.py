@@ -1,6 +1,7 @@
 """FastAPI application."""
 
 import logging
+import mimetypes
 import re
 import secrets
 import threading
@@ -37,6 +38,7 @@ from .templates import TEMPLATES, build_user_prompt
 from .transcription import Transcriber, TranscriptionError, make_transcriber
 
 log = logging.getLogger("quillbird")
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 STATIC_DIR = Path(__file__).parent / "static"
 SESSION_COOKIE = "qb_session"
 USERNAME_RE = re.compile(r"^[A-Za-z0-9._@-]{3,50}$")
