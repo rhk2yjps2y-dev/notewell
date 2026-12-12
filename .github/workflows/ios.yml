@@ -1,5 +1,8 @@
 name: iOS
 
+# macOS minutes count 10x against a private repository's Actions allowance, so the simulator
+# screenshots only run when requested from the Actions tab.
+
 on:
   push:
     branches: [main]
@@ -53,6 +56,7 @@ jobs:
             | tee build.log | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
       - name: Screenshots
+        if: github.event_name == 'workflow_dispatch' && inputs.screenshots
         run: |
           set -euo pipefail
           APP=build/Build/Products/Debug-iphonesimulator/QuillBird.app
@@ -100,6 +104,7 @@ jobs:
             echo "=====END====="
           done
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.screenshots
         with:
           name: screenshots
           path: apps/ios/shots/*.png

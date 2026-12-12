@@ -26,6 +26,7 @@ To work without a microphone or API keys, set `QUILLBIRD_TRANSCRIBER=none` and `
 - 🔌 **Backends:** implement the small `Transcriber` / `NoteGenerator` protocol.
 - 🖥️ **Desktop app:** [`src/quillbird/desktop.py`](../src/quillbird/desktop.py) and [`packaging/`](../packaging). See [DESKTOP.md](DESKTOP.md).
 - 📱 **iOS app:** [`apps/ios`](../apps/ios).
+- 🌐 **Website:** the public repo [Quillbird/quillbird.github.io](https://github.com/Quillbird/quillbird.github.io). Keep it free of source code.
 
 ## Changes
 
