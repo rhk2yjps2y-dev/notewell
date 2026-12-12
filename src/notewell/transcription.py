@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import tempfile
 import threading
 from pathlib import Path
@@ -10,6 +11,8 @@ from typing import Any, Protocol
 import httpx
 
 from .config import Settings
+
+log = logging.getLogger("notewell")
 
 
 class TranscriptionError(RuntimeError):
@@ -42,12 +45,20 @@ class LocalWhisper:
                         "faster-whisper is not installed. Run `pip install 'notewell[local]'` "
                         "or set NOTEWELL_TRANSCRIBER to another backend."
                     ) from e
-                self._model = WhisperModel(
-                    self.settings.whisper_model,
-                    device=self.settings.whisper_device,
-                    compute_type=self.settings.whisper_compute_type,
-                    download_root=str(self.settings.data_dir / "models"),
-                )
+                try:
+                    self._model = WhisperModel(
+                        self.settings.whisper_model,
+                        device=self.settings.whisper_device,
+                        compute_type=self.settings.whisper_compute_type,
+                        download_root=str(self.settings.data_dir / "models"),
+                    )
+                except Exception as e:
+                    log.exception("Could not load Whisper model")
+                    raise TranscriptionError(
+                        f"Could not load Whisper model '{self.settings.whisper_model}'. "
+                        "The first run downloads it from Hugging Face, so check your internet "
+                        "connection, or pre-download the model into the data directory."
+                    ) from e
             return self._model
 
     def transcribe(self, audio: bytes, filename: str) -> str:
@@ -56,8 +67,14 @@ class LocalWhisper:
         with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:
             tmp.write(audio)
             tmp.flush()
-            segments, _info = model.transcribe(tmp.name, vad_filter=True, beam_size=5)
-            return " ".join(s.text.strip() for s in segments).strip()
+            try:
+                segments, _info = model.transcribe(tmp.name, vad_filter=True, beam_size=5)
+                return " ".join(s.text.strip() for s in segments).strip()
+            except Exception as e:
+                log.exception("Whisper transcription failed")
+                raise TranscriptionError(
+                    "Could not transcribe this audio. Is it a supported audio format?"
+                ) from e
 
 
 class OpenAICompatibleSTT:

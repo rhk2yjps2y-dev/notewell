@@ -78,3 +78,18 @@ def test_build_user_prompt():
     p = build_user_prompt(TEMPLATES["soap"], "  hello  ", "")
     assert "<transcript>\nhello\n</transcript>" in p
     assert "Additional clinician instructions" not in p
+
+
+def test_local_whisper_load_failure_is_friendly(tmp_path, monkeypatch):
+    import sys
+    import types
+
+    from notewell.transcription import LocalWhisper
+
+    def boom(*a, **k):
+        raise OSError("network down")
+
+    monkeypatch.setitem(sys.modules, "faster_whisper", types.SimpleNamespace(WhisperModel=boom))
+    stt = LocalWhisper(Settings(data_dir=tmp_path, _env_file=None))  # type: ignore[call-arg]
+    with pytest.raises(TranscriptionError, match="Could not load Whisper model"):
+        stt.transcribe(b"x", "a.webm")
