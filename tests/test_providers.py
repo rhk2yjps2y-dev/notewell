@@ -4,10 +4,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from notewell.config import Settings
-from notewell.llm import ClaudeGenerator, NoteGenerationError
-from notewell.templates import SYSTEM_PROMPT, TEMPLATES, build_user_prompt
-from notewell.transcription import NoTranscriber, TranscriptionError
+from quillbird.config import Settings
+from quillbird.llm import ClaudeGenerator, NoteGenerationError
+from quillbird.templates import SYSTEM_PROMPT, TEMPLATES, build_user_prompt
+from quillbird.transcription import NoTranscriber, TranscriptionError
 
 
 class _FakeStream:
@@ -84,7 +84,7 @@ def test_local_whisper_load_failure_is_friendly(tmp_path, monkeypatch):
     import sys
     import types
 
-    from notewell.transcription import LocalWhisper
+    from quillbird.transcription import LocalWhisper
 
     def boom(*a, **k):
         raise OSError("network down")

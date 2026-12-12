@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notewell: open-source AI medical scribe</title>
-<meta name="description" content="Notewell is a free, open-source, self-hostable AI medical scribe. Record a visit, transcribe it locally with Whisper, and get a draft SOAP, H&P, progress or therapy note to review and paste into your EHR.">
-<meta property="og:title" content="Notewell: open-source AI medical scribe">
+<title>Quillbird: open-source AI medical scribe</title>
+<meta name="description" content="Quillbird is a free, open-source, self-hostable AI medical scribe. Record a visit, transcribe it locally with Whisper, and get a draft SOAP, H&P, progress or therapy note to review and paste into your EHR.">
+<meta property="og:title" content="Quillbird: open-source AI medical scribe">
 <meta property="og:description" content="Record a visit, transcribe it on your own machine, and get a draft clinical note. Free, self-hosted, Apache 2.0.">
 <meta property="og:image" content="assets/screenshot.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +43,7 @@ p{margin:0}
 .nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
 .nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
-.logo svg{width:30px;height:30px}
+.logo img{border-radius:8px}
 .nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
 .nav nav a{text-decoration:none;opacity:.85}.nav nav a:hover{opacity:1}
 .nav .btn{min-height:40px;padding:0 16px;font-size:15px}
@@ -138,8 +138,8 @@ footer .sp{margin-left:auto}
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff" opacity=".14"/><path d="M7 17h4l2.5-6 4 11 2.5-5H25" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Notewell
+      <img src="assets/favicon.svg" width="30" height="30" alt="">
+      Quillbird
     </a>
     <nav aria-label="Sections">
       <a href="#how">How it works</a>
@@ -148,7 +148,7 @@ footer .sp{margin-left:auto}
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn coral" href="https://github.com/rhk2yjps2y-dev/notewell">
+    <a class="btn coral" href="https://github.com/rhk2yjps2y-dev/quillbird">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       GitHub
     </a>
@@ -174,10 +174,10 @@ footer .sp{margin-left:auto}
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Install in 2 minutes
         </a>
-        <a class="btn line" href="https://github.com/rhk2yjps2y-dev/notewell">View the source</a>
+        <a class="btn line" href="https://github.com/rhk2yjps2y-dev/quillbird">View the source</a>
       </div>
       <div class="shot">
-        <img src="assets/screenshot.png" width="2880" height="1880" alt="Notewell showing a visit transcript beside a drafted SOAP note with copy buttons for each section">
+        <img src="assets/screenshot.png" width="2880" height="1880" alt="Quillbird showing a visit transcript beside a drafted SOAP note with copy buttons for each section">
       </div>
     </div>
   </section>
@@ -188,7 +188,7 @@ footer .sp{margin-left:auto}
       <div class="steps">
         <div class="step"><span class="n">1</span><h3>Record or upload</h3><p>Flip the consent switch and press record, or drop in an audio file. A live waveform shows the mic is picking up.</p></div>
         <div class="step"><span class="n">2</span><h3>Transcribe</h3><p>Whisper turns the audio into text on your own computer. The audio is thrown away as soon as it's transcribed.</p></div>
-        <div class="step"><span class="n">3</span><h3>Draft, review, copy</h3><p>Pick a template and Notewell drafts the note. Edit it, regenerate with your own instructions, and copy all or one section.</p></div>
+        <div class="step"><span class="n">3</span><h3>Draft, review, copy</h3><p>Pick a template and Quillbird drafts the note. Edit it, regenerate with your own instructions, and copy all or one section.</p></div>
       </div>
     </div>
   </section>
@@ -205,7 +205,7 @@ footer .sp{margin-left:auto}
       <div>
         <h2>You decide where patient data goes</h2>
         <p class="lede" style="margin-top:18px">Run fully offline with local Whisper and Ollama, or add Claude for stronger notes. Transcripts live in one SQLite file on your machine, and old visits are deleted automatically after 30 days.</p>
-        <p style="margin-top:24px"><a class="btn line" href="https://github.com/rhk2yjps2y-dev/notewell/blob/main/docs/PRIVACY.md">Read the privacy details</a></p>
+        <p style="margin-top:24px"><a class="btn line" href="https://github.com/rhk2yjps2y-dev/quillbird/blob/main/docs/PRIVACY.md">Read the privacy details</a></p>
       </div>
       <div class="flow" role="table" aria-label="What leaves your machine in each setup">
         <div class="row head" role="row"><span role="columnheader">Setup</span><span role="columnheader">Audio leaves?</span><span role="columnheader">Text leaves?</span></div>
@@ -224,10 +224,10 @@ footer .sp{margin-left:auto}
         <p class="lede" style="margin-top:18px">Five templates ship today, and adding your own is a few lines of Python. New templates make a great first contribution.</p>
         <div class="tpl">
           <span>SOAP</span><span>History &amp; Physical</span><span>Progress</span><span>Therapy (DAP)</span><span>Patient summary</span>
-          <a class="more" href="https://github.com/rhk2yjps2y-dev/notewell/issues/new?template=new_template.yml" style="text-decoration:none"><span class="more">+ Propose one</span></a>
+          <a class="more" href="https://github.com/rhk2yjps2y-dev/quillbird/issues/new?template=new_template.yml" style="text-decoration:none"><span class="more">+ Propose one</span></a>
         </div>
       </div>
-      <img src="assets/screenshot-dark.png" width="2880" height="1880" alt="Notewell in dark mode" loading="lazy">
+      <img src="assets/screenshot-dark.png" width="2880" height="1880" alt="Quillbird in dark mode" loading="lazy">
     </div>
   </section>
 
@@ -256,7 +256,7 @@ footer .sp{margin-left:auto}
       <h2>Spend the visit with your patient, not your keyboard.</h2>
       <div class="cta">
         <a class="btn dark" href="#install">Get started</a>
-        <a class="btn line" href="https://github.com/rhk2yjps2y-dev/notewell/blob/main/CONTRIBUTING.md">Contribute</a>
+        <a class="btn line" href="https://github.com/rhk2yjps2y-dev/quillbird/blob/main/CONTRIBUTING.md">Contribute</a>
       </div>
     </div>
   </section>
@@ -264,14 +264,14 @@ footer .sp{margin-left:auto}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top">Notewell</a>
+    <a class="logo" href="#top"><img src="assets/favicon.svg" width="26" height="26" alt="">Quillbird</a>
     <span>Apache 2.0 licensed</span>
-    <a href="https://github.com/rhk2yjps2y-dev/notewell">GitHub</a>
-    <a href="https://github.com/rhk2yjps2y-dev/notewell/issues">Issues</a>
-    <a href="https://github.com/rhk2yjps2y-dev/notewell/blob/main/SECURITY.md">Security</a>
-    <a class="sp" href="https://github.com/rhk2yjps2y-dev/notewell/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/rhk2yjps2y-dev/quillbird">GitHub</a>
+    <a href="https://github.com/rhk2yjps2y-dev/quillbird/issues">Issues</a>
+    <a href="https://github.com/rhk2yjps2y-dev/quillbird/blob/main/SECURITY.md">Security</a>
+    <a class="sp" href="https://github.com/rhk2yjps2y-dev/quillbird/blob/main/CHANGELOG.md">Changelog</a>
   </div>
-  <div class="wrap warn">Notewell drafts documentation and is not a medical device. A licensed clinician must review every note before it enters a medical record. Notewell is an independent project and is not affiliated with any commercial scribe product.</div>
+  <div class="wrap warn">Quillbird drafts documentation and is not a medical device. A licensed clinician must review every note before it enters a medical record. Quillbird is an independent project and is not affiliated with any commercial scribe product.</div>
 </footer>
 
 <script>
@@ -300,20 +300,20 @@ footer .sp{margin-left:auto}
     `<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join("");
 
   const snippets = {
-    docker: `git clone https://github.com/rhk2yjps2y-dev/notewell.git
-cd notewell
+    docker: `git clone https://github.com/rhk2yjps2y-dev/quillbird.git
+cd quillbird
 cp .env.example .env        <span class="c"># choose your providers</span>
 docker compose up -d        <span class="c"># open http://localhost:8000</span>`,
     local: `<span class="c"># Whisper for speech + Ollama for notes: nothing leaves your machine</span>
 docker compose --profile local-llm up -d
 docker compose exec ollama ollama pull llama3.1
 <span class="c"># in .env:</span>
-NOTEWELL_LLM_PROVIDER=ollama
-NOTEWELL_OLLAMA_BASE_URL=http://ollama:11434`,
+QUILLBIRD_LLM_PROVIDER=ollama
+QUILLBIRD_OLLAMA_BASE_URL=http://ollama:11434`,
     source: `python -m venv .venv && source .venv/bin/activate
-pip install "notewell[local] @ git+https://github.com/rhk2yjps2y-dev/notewell"
-export ANTHROPIC_API_KEY=...  <span class="c"># or NOTEWELL_LLM_PROVIDER=ollama</span>
-notewell                      <span class="c"># open http://127.0.0.1:8000</span>`,
+pip install "quillbird[local] @ git+https://github.com/rhk2yjps2y-dev/quillbird"
+export ANTHROPIC_API_KEY=...  <span class="c"># or QUILLBIRD_LLM_PROVIDER=ollama</span>
+quillbird                      <span class="c"># open http://127.0.0.1:8000</span>`,
   };
   const pre = document.getElementById("snippet");
   const show = (k) => {
@@ -329,8 +329,8 @@ notewell                      <span class="c"># open http://127.0.0.1:8000</span
   };
 
   const faq = [
-    ["Is Notewell really free?", "Yes. It's Apache 2.0 licensed, so you can use it, change it and ship it. The only cost is any cloud AI you choose to turn on, such as Claude, which is billed by that provider."],
-    ["Is it HIPAA compliant?", "Software alone can't be HIPAA compliant; how you deploy it is what counts. Notewell is designed to make compliance easier: it can run fully offline, never stores audio, auto-deletes old visits and has no telemetry. If you enable a cloud provider, you need a BAA with them."],
+    ["Is Quillbird really free?", "Yes. It's Apache 2.0 licensed, so you can use it, change it and ship it. The only cost is any cloud AI you choose to turn on, such as Claude, which is billed by that provider."],
+    ["Is it HIPAA compliant?", "Software alone can't be HIPAA compliant; how you deploy it is what counts. Quillbird is designed to make compliance easier: it can run fully offline, never stores audio, auto-deletes old visits and has no telemetry. If you enable a cloud provider, you need a BAA with them."],
     ["What hardware do I need?", "Any recent laptop can run the default Whisper model on CPU. In our test, a 40-second clip transcribed in about 6 seconds on a CPU. Larger Whisper models and local LLMs run much faster with a GPU."],
     ["How good are the notes?", "With Claude, notes are strong drafts; with small local models, quality varies by model. Either way, every note is a draft: a clinician must review and edit it before it enters the record."],
     ["Does it integrate with my EHR?", "Today you copy the note, or one section at a time, into your EHR. FHIR export is on the roadmap, and contributions are welcome."],

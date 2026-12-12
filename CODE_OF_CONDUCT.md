@@ -2,7 +2,7 @@
 
 ## Our pledge
 
-We as members, contributors and maintainers pledge to make participation in the Notewell community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
+We as members, contributors and maintainers pledge to make participation in the Quillbird community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
 
 ## Our standards
 
@@ -23,7 +23,7 @@ Examples of unacceptable behavior:
 ## Enforcement
 
 Report unacceptable behavior to the maintainers through a private
-[security advisory](https://github.com/rhk2yjps2y-dev/notewell/security/advisories/new) or by contacting a maintainer directly. All complaints will be reviewed promptly and fairly, and the reporter's privacy will be respected. Maintainers may remove, edit or reject contributions, and may temporarily or permanently ban contributors whose behavior they find harmful.
+[security advisory](https://github.com/rhk2yjps2y-dev/quillbird/security/advisories/new) or by contacting a maintainer directly. All complaints will be reviewed promptly and fairly, and the reporter's privacy will be respected. Maintainers may remove, edit or reject contributions, and may temporarily or permanently ban contributors whose behavior they find harmful.
 
 ## Attribution
 

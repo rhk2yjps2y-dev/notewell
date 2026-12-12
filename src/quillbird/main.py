@@ -21,7 +21,7 @@ from .llm import NoteGenerationError, NoteGenerator, make_generator
 from .templates import TEMPLATES, build_user_prompt
 from .transcription import Transcriber, TranscriptionError, make_transcriber
 
-log = logging.getLogger("notewell")
+log = logging.getLogger("quillbird")
 STATIC_DIR = Path(__file__).parent / "static"
 
 
@@ -64,7 +64,7 @@ def create_app(
             )
         yield
 
-    app = FastAPI(title="Notewell", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="Quillbird", version=__version__, lifespan=lifespan)
 
     def require_token(authorization: Annotated[str | None, Header()] = None) -> None:
         if not settings.api_token:

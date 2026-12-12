@@ -1,16 +1,16 @@
 services:
-  notewell:
+  quillbird:
     build: .
-    # or use the published image: ghcr.io/rhk2yjps2y-dev/notewell:edge
+    # or use the published image: ghcr.io/rhk2yjps2y-dev/quillbird:edge
     ports:
       - "127.0.0.1:8000:8000"
     env_file: .env
     volumes:
-      - notewell-data:/data
+      - quillbird-data:/data
     restart: unless-stopped
 
   # Fully local note generation: `docker compose --profile local-llm up -d`
-  # then set NOTEWELL_LLM_PROVIDER=ollama and NOTEWELL_OLLAMA_BASE_URL=http://ollama:11434 in .env
+  # then set QUILLBIRD_LLM_PROVIDER=ollama and QUILLBIRD_OLLAMA_BASE_URL=http://ollama:11434 in .env
   ollama:
     image: ollama/ollama:latest
     profiles: [local-llm]
@@ -19,5 +19,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  notewell-data:
+  quillbird-data:
   ollama-models:

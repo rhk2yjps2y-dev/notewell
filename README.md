@@ -1,15 +1,15 @@
 <div align="center">
 
-# 🩺 Notewell
+# 🩺 Quillbird
 
 **The open-source, self-hostable AI medical scribe.**
 Record a visit → transcribe it → get a draft clinical note you can review, edit and paste into your EHR.
 
-**[Website](https://rhk2yjps2y-dev.github.io/notewell/)** · **[Install](#-quick-start)** · **[Contribute](CONTRIBUTING.md)**
+**[Website](https://rhk2yjps2y-dev.github.io/quillbird/)** · **[Install](#-quick-start)** · **[Contribute](CONTRIBUTING.md)**
 
-[![CI](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/ci.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/codeql.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/codeql.yml)
-[![Docker](https://github.com/rhk2yjps2y-dev/notewell/actions/workflows/docker.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/notewell/pkgs/container/notewell)
+[![CI](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/ci.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/codeql.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/codeql.yml)
+[![Docker](https://github.com/rhk2yjps2y-dev/quillbird/actions/workflows/docker.yml/badge.svg)](https://github.com/rhk2yjps2y-dev/quillbird/pkgs/container/quillbird)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -17,12 +17,12 @@ Record a visit → transcribe it → get a draft clinical note you can review, e
 </div>
 
 > [!WARNING]
-> Notewell drafts documentation. It is **not** a medical device and does not give medical advice.
+> Quillbird drafts documentation. It is **not** a medical device and does not give medical advice.
 > A licensed clinician must review every note before it enters a medical record. If you handle real
 > patient data, **you** are responsible for HIPAA/GDPR compliance, including a BAA with any cloud
 > provider you enable. See [docs/PRIVACY.md](docs/PRIVACY.md).
 
-![Notewell screenshot](docs/screenshot.png)
+![Quillbird screenshot](docs/screenshot.png)
 
 ## ✨ Features
 
@@ -42,7 +42,7 @@ Record a visit → transcribe it → get a draft clinical note you can review, e
 ### Docker (recommended)
 
 ```bash
-git clone https://github.com/rhk2yjps2y-dev/notewell.git && cd notewell
+git clone https://github.com/rhk2yjps2y-dev/quillbird.git && cd quillbird
 cp .env.example .env              # pick your providers
 docker compose up -d              # → http://localhost:8000
 # fully local, with Ollama:
@@ -56,7 +56,7 @@ docker compose exec ollama ollama pull llama3.1
 python -m venv .venv && source .venv/bin/activate
 pip install -e '.[local]'         # includes faster-whisper
 cp .env.example .env
-notewell                          # → http://127.0.0.1:8000
+quillbird                          # → http://127.0.0.1:8000
 ```
 
 For Claude, either sign in with `ant auth login` or set `ANTHROPIC_API_KEY` in `.env`.
@@ -67,14 +67,14 @@ All settings are environment variables (or `.env`). The most useful ones are lis
 
 | Variable | Default | Description |
 |---|---|---|
-| `NOTEWELL_TRANSCRIBER` | `whisper-local` | `whisper-local`, `openai-compatible` (any `/v1/audio/transcriptions` server), or `none` (paste transcripts) |
-| `NOTEWELL_WHISPER_MODEL` | `base.en` | faster-whisper model size (`tiny.en` … `large-v3`) |
-| `NOTEWELL_LLM_PROVIDER` | `anthropic` | `anthropic` or `ollama` |
-| `NOTEWELL_ANTHROPIC_MODEL` | `claude-opus-5-5` | Claude model ID |
-| `NOTEWELL_OLLAMA_MODEL` | `llama3.1` | Any model you've pulled in Ollama |
-| `NOTEWELL_RETENTION_DAYS` | `30` | Visits older than this are deleted at startup (`0` keeps them forever) |
-| `NOTEWELL_API_TOKEN` | *(unset)* | If set, the UI and API require this token |
-| `NOTEWELL_HOST` / `NOTEWELL_PORT` | `127.0.0.1` / `8000` | Bind address |
+| `QUILLBIRD_TRANSCRIBER` | `whisper-local` | `whisper-local`, `openai-compatible` (any `/v1/audio/transcriptions` server), or `none` (paste transcripts) |
+| `QUILLBIRD_WHISPER_MODEL` | `base.en` | faster-whisper model size (`tiny.en` … `large-v3`) |
+| `QUILLBIRD_LLM_PROVIDER` | `anthropic` | `anthropic` or `ollama` |
+| `QUILLBIRD_ANTHROPIC_MODEL` | `claude-opus-5-5` | Claude model ID |
+| `QUILLBIRD_OLLAMA_MODEL` | `llama3.1` | Any model you've pulled in Ollama |
+| `QUILLBIRD_RETENTION_DAYS` | `30` | Visits older than this are deleted at startup (`0` keeps them forever) |
+| `QUILLBIRD_API_TOKEN` | *(unset)* | If set, the UI and API require this token |
+| `QUILLBIRD_HOST` / `QUILLBIRD_PORT` | `127.0.0.1` / `8000` | Bind address |
 
 ## 🏗️ How it works
 
@@ -84,10 +84,10 @@ Browser (MediaRecorder) ──audio──▶ /api/transcribe ──▶ faster-wh
                                        ▼
                         /api/visits/{id}/generate ──▶ Claude │ Ollama ──▶ draft note
                                        │
-                                SQLite (data/notewell.db)
+                                SQLite (data/quillbird.db)
 ```
 
-The backend is a small [FastAPI](https://fastapi.tiangolo.com) app in [`src/notewell`](src/notewell), and the UI is dependency-free HTML/JS in [`src/notewell/static`](src/notewell/static). Interactive API docs are served at `/docs`.
+The backend is a small [FastAPI](https://fastapi.tiangolo.com) app in [`src/quillbird`](src/quillbird), and the UI is dependency-free HTML/JS in [`src/quillbird/static`](src/quillbird/static). Interactive API docs are served at `/docs`.
 
 ## 🗺️ Roadmap
 
@@ -98,7 +98,7 @@ The backend is a small [FastAPI](https://fastapi.tiangolo.com) app in [`src/note
 - [ ] FHIR `DocumentReference` export
 - [ ] Desktop app packaging
 
-Have an idea? [Open a feature request](https://github.com/rhk2yjps2y-dev/notewell/issues/new/choose).
+Have an idea? [Open a feature request](https://github.com/rhk2yjps2y-dev/quillbird/issues/new/choose).
 
 ## 🤝 Contributing
 
@@ -110,4 +110,4 @@ Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.m
 
 ## 📄 License
 
-[Apache 2.0](LICENSE). The bundled [Figtree](https://github.com/erikdkennedy/figtree) font is under the SIL Open Font License ([OFL.txt](src/notewell/static/fonts/OFL.txt)). Notewell is an independent project and is not affiliated with any commercial scribe product.
+[Apache 2.0](LICENSE). The bundled [Figtree](https://github.com/erikdkennedy/figtree) font is under the SIL Open Font License ([OFL.txt](src/quillbird/static/fonts/OFL.txt)). Quillbird is an independent project and is not affiliated with any commercial scribe product.

@@ -1,4 +1,4 @@
-"""Runtime configuration, read from environment variables (prefix ``NOTEWELL_``) or ``.env``."""
+"""Runtime configuration, read from environment variables (prefix ``QUILLBIRD_``) or ``.env``."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="NOTEWELL_", env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_prefix="QUILLBIRD_", env_file=".env", extra="ignore")
 
     # Server
     host: str = "127.0.0.1"
@@ -43,7 +43,7 @@ class Settings(BaseSettings):
 
     @property
     def db_path(self) -> Path:
-        return self.data_dir / "notewell.db"
+        return self.data_dir / "quillbird.db"
 
 
 @lru_cache

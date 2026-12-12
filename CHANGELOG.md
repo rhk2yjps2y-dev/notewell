@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Renamed the project from Notewell to **Quillbird**: package `quillbird`, command `quillbird`,
+  settings prefix `QUILLBIRD_` (was `NOTEWELL_`), new logo.
+- Redesigned interface with live waveform, drag-and-drop audio and per-section copy.
+
+### Fixed
+- Pin `av<19` so local Whisper transcription works.
+- Clear error messages when the Whisper model can't load.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

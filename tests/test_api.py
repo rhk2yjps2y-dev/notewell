@@ -4,8 +4,8 @@ from datetime import UTC, datetime, timedelta
 
 from fastapi.testclient import TestClient
 
-from notewell.db import VisitStore
-from notewell.main import create_app
+from quillbird.db import VisitStore
+from quillbird.main import create_app
 
 
 def test_health(client):
@@ -18,7 +18,7 @@ def test_health(client):
 def test_index_served(client):
     r = client.get("/")
     assert r.status_code == 200
-    assert "Notewell" in r.text
+    assert "Quillbird" in r.text
     assert client.get("/static/favicon.svg").status_code == 200
     assert client.get("/static/fonts/figtree-latin.woff2").status_code == 200
 

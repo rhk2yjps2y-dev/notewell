@@ -5,10 +5,10 @@ install:
 	pre-commit install || true
 
 dev:
-	notewell --reload
+	quillbird --reload
 
 test:
-	pytest --cov=notewell --cov-report=term-missing
+	pytest --cov=quillbird --cov-report=term-missing
 
 lint:
 	ruff check .
@@ -22,4 +22,4 @@ format:
 check: lint test
 
 docker:
-	docker build -t notewell:dev .
+	docker build -t quillbird:dev .

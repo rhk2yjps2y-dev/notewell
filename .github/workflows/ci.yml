@@ -41,7 +41,7 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
       - run: pip install -e '.[dev]'
-      - run: pytest --cov=notewell --cov-report=term-missing
+      - run: pytest --cov=quillbird --cov-report=term-missing
 
   docker:
     name: Docker build

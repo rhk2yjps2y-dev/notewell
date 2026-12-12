@@ -34,7 +34,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Notewell version
+      label: Quillbird version
       description: Shown at the bottom of the sidebar, or in `/api/health`.
     validations:
       required: true

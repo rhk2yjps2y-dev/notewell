@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 🔐 Report a security vulnerability
-    url: https://github.com/rhk2yjps2y-dev/notewell/security/advisories/new
+    url: https://github.com/rhk2yjps2y-dev/quillbird/security/advisories/new
     about: Please report security issues privately, not as public issues.
   - name: 💬 Questions & ideas
-    url: https://github.com/rhk2yjps2y-dev/notewell/discussions
+    url: https://github.com/rhk2yjps2y-dev/quillbird/discussions
     about: Ask questions and share setups in Discussions.

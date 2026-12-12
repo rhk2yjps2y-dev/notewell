@@ -1,4 +1,4 @@
-// Notewell UI: dependency-free on purpose. Keep it small and readable.
+// Quillbird UI: dependency-free on purpose. Keep it small and readable.
 "use strict";
 {
   const $ = (id) => document.getElementById(id);
@@ -8,7 +8,7 @@
   };
 
   // ---------- API ----------
-  const token = () => localStorage.getItem("notewell-token") || "";
+  const token = () => localStorage.getItem("quillbird-token") || "";
 
   async function api(path, opts = {}) {
     const headers = { ...(opts.headers || {}) };
@@ -19,8 +19,8 @@
     }
     const res = await fetch(path, { ...opts, headers });
     if (res.status === 401) {
-      const t = prompt("This Notewell server requires an access token:");
-      if (t) { localStorage.setItem("notewell-token", t.trim()); return api(path, opts); }
+      const t = prompt("This Quillbird server requires an access token:");
+      if (t) { localStorage.setItem("quillbird-token", t.trim()); return api(path, opts); }
     }
     if (!res.ok) {
       let msg = `${res.status} ${res.statusText}`;
@@ -101,7 +101,7 @@
 
   async function newVisit() {
     if (isRecording()) return toast("Stop the recording first.", true);
-    const template = localStorage.getItem("notewell-template") || "soap";
+    const template = localStorage.getItem("quillbird-template") || "soap";
     const v = await api("/api/visits", { method: "POST", json: { template } });
     await refreshList();
     await openVisit(v.id);
@@ -336,7 +336,7 @@
       const local = { "whisper-local": true, ollama: true, none: true, "fake-stt": true };
       $("providers").innerHTML = [["Speech", h.transcriber], ["Notes", h.llm]]
         .map(([k, v]) => `<span class="chip${local[v] ? "" : " cloud"}" title="${local[v] ? "Runs locally" : "Uses a remote service"}"><i></i>${k}: ${esc(v)}</span>`).join("");
-      $("version").textContent = `Notewell v${h.version} · GitHub`;
+      $("version").textContent = `Quillbird v${h.version} · GitHub`;
       const templates = await api("/api/templates");
       $("template").innerHTML = templates.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
       await refreshList();
@@ -354,7 +354,7 @@
     $("pause").onclick = () => (state.recorder.state === "recording" ? state.recorder.pause() : state.recorder.resume());
     $("upload").onchange = (e) => { const f = e.target.files[0]; if (f) uploadAudio(f, f.name); e.target.value = ""; };
     for (const id of ["label", "transcript", "note"]) $(id).addEventListener("input", scheduleSave);
-    $("template").onchange = (e) => { localStorage.setItem("notewell-template", e.target.value); scheduleSave(); };
+    $("template").onchange = (e) => { localStorage.setItem("quillbird-template", e.target.value); scheduleSave(); };
     $("generate").onclick = generateNote;
     $("copy").onclick = () => copyText($("note").value, "Note");
     $("sections").onclick = (e) => {

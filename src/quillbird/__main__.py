@@ -1,4 +1,4 @@
-"""`notewell` command-line entry point: runs the web server."""
+"""`quillbird` command-line entry point: runs the web server."""
 
 from __future__ import annotations
 
@@ -11,13 +11,13 @@ from .config import get_settings
 
 def main() -> None:
     settings = get_settings()
-    parser = argparse.ArgumentParser(prog="notewell", description="Run the Notewell server.")
+    parser = argparse.ArgumentParser(prog="quillbird", description="Run the Quillbird server.")
     parser.add_argument("--host", default=settings.host)
     parser.add_argument("--port", type=int, default=settings.port)
     parser.add_argument("--reload", action="store_true", help="Auto-reload on code changes (dev).")
     args = parser.parse_args()
     uvicorn.run(
-        "notewell.main:create_app",
+        "quillbird.main:create_app",
         factory=True,
         host=args.host,
         port=args.port,

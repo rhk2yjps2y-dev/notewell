@@ -40,7 +40,7 @@ kbd { font: 600 11px var(--font); padding: 1px 6px; border-radius: 5px; backgrou
 /* ---------- Sidebar ---------- */
 .side { background: var(--side); color: var(--side-ink); display: flex; flex-direction: column; gap: 14px; padding: 20px 16px; overflow: hidden; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.01em; padding: 0 6px; }
-.brand svg { width: 32px; height: 32px; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; }
 .btn.new { background: var(--accent); color: #fff; border: 0; justify-content: flex-start; font-weight: 700; }
 .btn.new:hover { filter: brightness(1.06); }
 .btn.new svg { width: 18px; height: 18px; }

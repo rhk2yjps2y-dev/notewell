@@ -12,7 +12,7 @@ import httpx
 
 from .config import Settings
 
-log = logging.getLogger("notewell")
+log = logging.getLogger("quillbird")
 
 
 class TranscriptionError(RuntimeError):
@@ -42,8 +42,8 @@ class LocalWhisper:
                     from faster_whisper import WhisperModel
                 except ImportError as e:  # pragma: no cover - depends on optional extra
                     raise TranscriptionError(
-                        "faster-whisper is not installed. Run `pip install 'notewell[local]'` "
-                        "or set NOTEWELL_TRANSCRIBER to another backend."
+                        "faster-whisper is not installed. Run `pip install 'quillbird[local]'` "
+                        "or set QUILLBIRD_TRANSCRIBER to another backend."
                     ) from e
                 try:
                     self._model = WhisperModel(
@@ -109,7 +109,7 @@ class NoTranscriber:
 
     def transcribe(self, audio: bytes, filename: str) -> str:
         raise TranscriptionError(
-            "Transcription is disabled (NOTEWELL_TRANSCRIBER=none). Paste a transcript instead."
+            "Transcription is disabled (QUILLBIRD_TRANSCRIBER=none). Paste a transcript instead."
         )
 
 

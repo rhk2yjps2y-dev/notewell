@@ -1,4 +1,4 @@
-# Contributing to Notewell
+# Contributing to Quillbird
 
 Thanks for helping build an open, trustworthy medical scribe! 🎉
 
@@ -11,22 +11,22 @@ Thanks for helping build an open, trustworthy medical scribe! 🎉
 ## Getting started
 
 ```bash
-git clone https://github.com/rhk2yjps2y-dev/notewell.git && cd notewell
+git clone https://github.com/rhk2yjps2y-dev/quillbird.git && cd quillbird
 python -m venv .venv && source .venv/bin/activate
 make install        # editable install + dev tools + pre-commit hooks
 make dev            # http://127.0.0.1:8000 with auto-reload
 make check          # lint, type-check and test: run this before pushing
 ```
 
-To work without a microphone or API keys, set `NOTEWELL_TRANSCRIBER=none` and `NOTEWELL_LLM_PROVIDER=ollama`, or just run the tests, which use fake providers.
+To work without a microphone or API keys, set `QUILLBIRD_TRANSCRIBER=none` and `QUILLBIRD_LLM_PROVIDER=ollama`, or just run the tests, which use fake providers.
 
 ## Good first contributions
 
-- 📝 **New note templates** in [`src/notewell/templates.py`](src/notewell/templates.py), such as physical therapy, dental, pediatrics or ED notes. Add a test that the template ID is listed.
-- 🌍 Accessibility and UI polish in [`src/notewell/static`](src/notewell/static) (no build step, no frameworks).
+- 📝 **New note templates** in [`src/quillbird/templates.py`](src/quillbird/templates.py), such as physical therapy, dental, pediatrics or ED notes. Add a test that the template ID is listed.
+- 🌍 Accessibility and UI polish in [`src/quillbird/static`](src/quillbird/static) (no build step, no frameworks).
 - 🔌 New transcription or LLM backends: implement the small `Transcriber` / `NoteGenerator` protocol.
 
-Browse [`good first issue`](https://github.com/rhk2yjps2y-dev/notewell/labels/good%20first%20issue) for more.
+Browse [`good first issue`](https://github.com/rhk2yjps2y-dev/quillbird/labels/good%20first%20issue) for more.
 
 ## Pull requests
 
@@ -38,6 +38,6 @@ Browse [`good first issue`](https://github.com/rhk2yjps2y-dev/notewell/labels/go
 
 ## Releasing (maintainers)
 
-1. Update `CHANGELOG.md` and the version in `pyproject.toml` and `src/notewell/__init__.py`.
+1. Update `CHANGELOG.md` and the version in `pyproject.toml` and `src/quillbird/__init__.py`.
 2. Tag the release: `git tag v0.2.0 && git push --tags`, or draft a release with a new `v0.2.0` tag on GitHub.
-3. GitHub Actions creates the release with generated notes and publishes `ghcr.io/rhk2yjps2y-dev/notewell:0.2.0`.
+3. GitHub Actions creates the release with generated notes and publishes `ghcr.io/rhk2yjps2y-dev/quillbird:0.2.0`.

@@ -3,8 +3,8 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from notewell.config import Settings
-from notewell.main import create_app
+from quillbird.config import Settings
+from quillbird.main import create_app
 
 
 class FakeTranscriber:

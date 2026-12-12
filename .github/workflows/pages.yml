@@ -1,11 +1,11 @@
 name: Website
 
 # Builds site/ and publishes it to the gh-pages branch, which GitHub Pages serves at
-# https://<owner>.github.io/notewell/. No Pages settings changes are needed.
+# https://<owner>.github.io/quillbird/. No Pages settings changes are needed.
 on:
   push:
     branches: [main]
-    paths: ["site/**", "docs/*.png", "src/notewell/static/fonts/**", "src/notewell/static/favicon.svg", ".github/workflows/pages.yml"]
+    paths: ["site/**", "docs/*.png", "src/quillbird/static/fonts/**", "src/quillbird/static/favicon.svg", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
           mkdir -p _site/assets
           cp site/index.html _site/
           cp docs/screenshot.png docs/screenshot-dark.png _site/assets/
-          cp src/notewell/static/fonts/figtree-latin.woff2 src/notewell/static/favicon.svg _site/assets/
+          cp src/quillbird/static/fonts/figtree-latin.woff2 src/quillbird/static/favicon.svg _site/assets/
           touch _site/.nojekyll
       - name: Publish to gh-pages
         working-directory: _site
