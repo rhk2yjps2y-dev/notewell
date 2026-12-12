@@ -39,5 +39,5 @@ Browse [`good first issue`](https://github.com/rhk2yjps2y-dev/notewell/labels/go
 ## Releasing (maintainers)
 
 1. Update `CHANGELOG.md` and the version in `pyproject.toml` and `src/notewell/__init__.py`.
-2. Tag the release: `git tag v0.2.0 && git push --tags`.
+2. Tag the release: `git tag v0.2.0 && git push --tags`, or draft a release with a new `v0.2.0` tag on GitHub.
 3. GitHub Actions creates the release with generated notes and publishes `ghcr.io/rhk2yjps2y-dev/notewell:0.2.0`.
