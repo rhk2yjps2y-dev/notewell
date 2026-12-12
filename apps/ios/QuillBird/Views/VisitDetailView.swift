@@ -62,7 +62,6 @@ private struct VisitEditorView: View {
         .navigationTitle(editor.visit.label.isBlank ? "Visit" : editor.visit.label)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .status) { SaveBadge(state: editor.saveState) }
             ToolbarItemGroup(placement: .primaryAction) {
                 if !editor.visit.note.isBlank {
                     ShareLink(item: editor.visit.note, subject: Text(editor.visit.label.isBlank ? "Visit note" : editor.visit.label))
@@ -112,6 +111,7 @@ private struct VisitEditorView: View {
             HStack(spacing: 10) {
                 Text(editor.visit.createdAt.formatted(date: .abbreviated, time: .shortened))
                     .foregroundStyle(.secondary)
+                SaveBadge(state: editor.saveState)
                 Spacer()
                 Picker("Note type", selection: $editor.visit.template) {
                     ForEach(app.templates) { t in Text(t.name).tag(t.id) }
@@ -134,19 +134,11 @@ private struct VisitEditorView: View {
                     Text("\(editor.visit.transcript.wordCount) words").font(.caption).foregroundStyle(.secondary)
                 }
             }
-            TextEditor(text: $editor.visit.transcript)
+            TextField("Record the visit, import audio, or type or paste a transcript.",
+                      text: $editor.visit.transcript, axis: .vertical)
                 .focused($focused)
-                .frame(minHeight: 160)
-                .scrollContentBackground(.hidden)
+                .lineLimit(6...)
                 .disabled(editor.work == .transcribing)
-                .overlay(alignment: .topLeading) {
-                    if editor.visit.transcript.isEmpty {
-                        Text("Record the visit, import audio, or type or paste a transcript.")
-                            .foregroundStyle(.tertiary)
-                            .padding(.top, 8).padding(.leading, 5)
-                            .allowsHitTesting(false)
-                    }
-                }
         }
         .card()
     }
@@ -199,11 +191,10 @@ private struct VisitEditorView: View {
             }
 
             if !editor.visit.note.isBlank || editor.work == .writing {
-                TextEditor(text: $editor.visit.note)
+                TextField("", text: $editor.visit.note, axis: .vertical)
                     .focused($focused)
                     .font(.system(.callout, design: .monospaced))
-                    .frame(minHeight: 260)
-                    .scrollContentBackground(.hidden)
+                    .lineLimit(10...)
                     .disabled(editor.work == .writing)
                 HStack {
                     Spacer()
@@ -234,9 +225,10 @@ private struct SaveBadge: View {
     let state: VisitEditor.SaveState
     var body: some View {
         switch state {
-        case .saved: Label("Saved", systemImage: "checkmark").labelStyle(.titleOnly).font(.caption).foregroundStyle(.secondary)
-        case .pending, .saving: Text("Saving…").font(.caption).foregroundStyle(.secondary)
+        case .saved: Text("· Saved").font(.caption).foregroundStyle(.tertiary)
+        case .pending, .saving: Text("· Saving…").font(.caption).foregroundStyle(.tertiary)
         case .failed: Label("Not saved", systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.red)
+            .labelStyle(.titleAndIcon)
         }
     }
 }

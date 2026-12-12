@@ -72,6 +72,13 @@ On first start, QuillBird prints a **one-time setup code** in its log. Open the 
 
 For Claude, either sign in with `ant auth login` or set `ANTHROPIC_API_KEY` in `.env`.
 
+## 📱 iPhone and iPad
+
+- **Home Screen app:** open your QuillBird server in Safari, tap **Share › Add to Home Screen**. It opens full screen and caches nothing.
+- **Native app** ([`apps/ios`](apps/ios)): connect to your QuillBird server, or run **entirely on the device** with Apple's on-device speech recognition and Apple Intelligence, with no server at all.
+
+Publishing to the App Store is covered step by step in [docs/APP_STORE.md](docs/APP_STORE.md).
+
 ## ⚙️ Configuration
 
 All settings are environment variables (or `.env`). The most useful ones are listed here; see [`.env.example`](.env.example) for the rest.
