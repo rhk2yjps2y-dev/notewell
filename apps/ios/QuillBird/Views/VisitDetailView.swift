@@ -111,12 +111,14 @@ private struct VisitEditorView: View {
             HStack(spacing: 10) {
                 Text(editor.visit.createdAt.formatted(date: .abbreviated, time: .shortened))
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
                 SaveBadge(state: editor.saveState)
                 Spacer()
                 Picker("Note type", selection: $editor.visit.template) {
                     ForEach(app.templates) { t in Text(t.name).tag(t.id) }
                 }
                 .pickerStyle(.menu)
+                .fixedSize()
             }
             .font(.subheadline)
         }
