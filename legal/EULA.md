@@ -9,7 +9,8 @@ This End User License Agreement ("Agreement") is between **[Company legal name]*
 
 ## 1. License
 
-Subject to this Agreement and payment of the applicable fees, Licensor grants Customer a
+Subject to this Agreement and payment of the fees stated in the order (if any; Licensor may
+provide QuillBird at no charge, as stated in the order), Licensor grants Customer a
 non-exclusive, non-transferable, non-sublicensable license, for the subscription term, to install
 and use QuillBird on the number of computers ("Seats") stated in the order, for Customer's internal
 clinical documentation only.
