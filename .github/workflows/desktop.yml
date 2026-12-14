@@ -5,10 +5,19 @@ name: Desktop app
 # .deb packages. Linux builds on Ubuntu 22.04 so the app runs on ChromeOS's Debian 12 and newer.
 # Runs on version tags (attached to the GitHub release) and on demand from the Actions tab.
 # macOS minutes count 10x and Windows 2x against a private repo's allowance, hence no push trigger.
+#
+# The publish job copies the installers to a public release in the website repo, which the
+# download page (quillbird.github.io/download.html) links to. It needs the WEBSITE_RELEASE_TOKEN
+# secret: a fine-grained token with Contents read and write on Quillbird/quillbird.github.io only.
 on:
   push:
     tags: ["v*.*.*"]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the installers to the website's download page"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -112,3 +121,40 @@ jobs:
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag || gh release view "$GITHUB_REF_NAME" >/dev/null
           shopt -s nullglob
           gh release upload "$GITHUB_REF_NAME" dist/*.dmg dist/*-Setup.exe dist/*.deb --clobber
+
+  publish:
+    name: Publish to the download page
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/') || inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: QuillBird-*
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_RELEASE_TOKEN }}
+          SITE: Quillbird/quillbird.github.io
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::WEBSITE_RELEASE_TOKEN isn't set, so the installers weren't published. See docs/DESKTOP.md."
+            exit 0
+          fi
+          version=$(python -c 'import sys; sys.path.insert(0, "src"); import quillbird; print(quillbird.__version__)')
+          mkdir out
+          # Fixed names, so the download page's links keep working from one version to the next.
+          cp artifacts/*-macOS.dmg out/QuillBird-macOS.dmg
+          cp artifacts/*-Setup.exe out/QuillBird-Windows-Setup.exe
+          cp artifacts/*_amd64.deb out/QuillBird-Chromebook-x64.deb
+          cp artifacts/*_arm64.deb out/QuillBird-Chromebook-arm64.deb
+          ls -la out
+          tag="v$version"
+          if gh release view "$tag" -R "$SITE" >/dev/null 2>&1; then
+            gh release upload "$tag" -R "$SITE" out/* --clobber
+          else
+            gh release create "$tag" -R "$SITE" out/* --latest --title "QuillBird $version" \
+              --notes "QuillBird $version for Mac (Apple silicon), Windows and Chromebook. Download from https://quillbird.github.io/download.html"
+          fi

@@ -49,6 +49,23 @@ Visits stay on the laptop and are unreadable without the user's login and the ke
 keychain. There is no cloud copy, by design: QuillBird keeps drafts for 30 days, and the EHR is the
 record. Don't back the data folder up to cloud storage.
 
+## Publishing downloads
+
+Customers and Chrome Web Store reviewers download the apps from
+https://quillbird.github.io/download.html. It links to the latest release of the website repo
+(Quillbird/quillbird.github.io), which the **Desktop app** workflow fills in: on a version tag, or
+when run from the Actions tab with **Publish the installers** ticked.
+
+One-time setup (needs a GitHub token, because the website is a different repo):
+
+1. On GitHub: your profile picture › **Settings › Developer settings › Personal access tokens ›
+   Fine-grained tokens › Generate new token**.
+2. Name it `QuillBird website releases`. Resource owner: **Quillbird**. Repository access: **Only
+   select repositories** › `Quillbird/quillbird.github.io`. Permissions › Repository permissions ›
+   **Contents: Read and write**. Pick an expiration (you'll need to renew it then).
+3. Copy the token. In this repo: **Settings › Secrets and variables › Actions › New repository
+   secret**, name `WEBSITE_RELEASE_TOKEN`, paste the token, **Add secret**.
+
 ## Building it
 
 Builds run in GitHub Actions (**Desktop app** workflow): on a version tag, or from the Actions tab
