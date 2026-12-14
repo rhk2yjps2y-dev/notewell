@@ -51,7 +51,7 @@ patient.
 
 **Official URL / Homepage:** https://quillbird.github.io
 
-**Support URL:** https://quillbird.github.io (or a support email page once you have one)
+**Support URL:** https://quillbird.github.io/download.html (its footer has the support email)
 
 ---
 
