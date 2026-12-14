@@ -35,7 +35,7 @@ patient.
 > • No analytics, no ads, no tracking.
 >
 > REQUIREMENTS
-> The QuillBird app must be installed and running on the same computer. The extension is free; the QuillBird app needs a clinic subscription (from $59 per clinician per month). Visit quillbird.github.io to request a demo.
+> The QuillBird app must be installed and running on the same computer. The extension is free; the QuillBird app needs a clinic subscription (from $49 per clinician per month). Visit quillbird.github.io to request a demo.
 >
 > QuillBird drafts documentation and is not a medical device. A licensed clinician must review every note before it enters the medical record.
 

@@ -7,10 +7,10 @@
 | **Licensor** | [Company legal name] |
 | **Customer** | [Clinic legal name], [address] |
 | **Customer contact** | [Name, email, phone] |
-| **Plan** | ☐ Monthly ($79 per clinician per month) ☐ Yearly ($708 per clinician per year) ☐ Founding clinic ($49 per clinician per month for the first year, then the Yearly or Monthly price) ☐ Complimentary (no charge) |
+| **Plan** | ☐ Monthly ($69 per clinician per month) ☐ Yearly ($588 per clinician per year) ☐ Founding clinic ($39 per clinician per month for the first year, then the Yearly or Monthly price) ☐ Complimentary (no charge) |
 | **Clinicians (seats)** | [number] |
 | **Computers** | [number and type: Mac, Windows, Chromebook] |
-| **Setup and training** | ☐ Included ☐ $250 ☐ Not needed |
+| **Setup and training** | ☐ Included ☐ $199 ☐ Not needed |
 | **Start date** | [date] |
 | **Term** | Monthly: renews each month until cancelled. Yearly and Founding: 12 months, then renews. Complimentary: until either party ends it with 30 days' written notice. |
 | **Payment** | [card / invoice, due within 30 days] |
