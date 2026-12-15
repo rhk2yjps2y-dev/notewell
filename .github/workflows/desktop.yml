@@ -125,7 +125,8 @@ jobs:
   publish:
     name: Publish to the download page
     needs: build
-    if: startsWith(github.ref, 'refs/tags/') || inputs.publish
+    # always(): publish whichever installers built, so a missing Mac machine doesn't hold up the rest.
+    if: always() && (startsWith(github.ref, 'refs/tags/') || inputs.publish)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -146,11 +147,14 @@ jobs:
           version=$(python -c 'import sys; sys.path.insert(0, "src"); import quillbird; print(quillbird.__version__)')
           mkdir out
           # Fixed names, so the download page's links keep working from one version to the next.
-          cp artifacts/*-macOS.dmg out/QuillBird-macOS.dmg
-          cp artifacts/*-Setup.exe out/QuillBird-Windows-Setup.exe
-          cp artifacts/*_amd64.deb out/QuillBird-Chromebook-x64.deb
-          cp artifacts/*_arm64.deb out/QuillBird-Chromebook-arm64.deb
+          shopt -s nullglob
+          put() { local f=( $1 ); if [ ${#f[@]} -gt 0 ]; then cp "${f[0]}" "out/$2"; else echo "::warning::No $2 this time; that download stays as it was."; fi; }
+          put 'artifacts/*-macOS.dmg' QuillBird-macOS.dmg
+          put 'artifacts/*-Setup.exe' QuillBird-Windows-Setup.exe
+          put 'artifacts/*_amd64.deb' QuillBird-Chromebook-x64.deb
+          put 'artifacts/*_arm64.deb' QuillBird-Chromebook-arm64.deb
           ls -la out
+          if [ -z "$(ls out)" ]; then echo "::error::Nothing built, so nothing to publish."; exit 1; fi
           tag="v$version"
           if gh release view "$tag" -R "$SITE" >/dev/null 2>&1; then
             gh release upload "$tag" -R "$SITE" out/* --clobber
