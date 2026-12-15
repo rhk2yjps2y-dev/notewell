@@ -36,7 +36,7 @@ jobs:
       run:
         working-directory: apps/ios
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Show Xcode
         run: xcodebuild -version
       - name: Install XcodeGen
@@ -103,7 +103,7 @@ jobs:
             echo
             echo "=====END====="
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'workflow_dispatch' && inputs.screenshots
         with:
           name: screenshots
@@ -127,7 +127,7 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Check secrets
         run: |
           for v in TEAM_ID BUNDLE_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
